@@ -125,7 +125,7 @@
                                         <TextBlock DockPanel.Dock="Right" Text="{Binding ScanProgressPercent, StringFormat={}{0}%}" FontSize="12" FontWeight="SemiBold" Foreground="{StaticResource TextSecondary}" Margin="12,0,0,0"/>
                                         <TextBlock Text="{Binding ScanStageText}" FontSize="12" FontWeight="SemiBold" Foreground="{StaticResource AccentCyan}"/>
                                     </DockPanel>
-                                    <ProgressBar Grid.Row="1" Height="8" Value="{Binding ScanProgressPercent}" Maximum="100"
+                                    <ProgressBar Grid.Row="1" Height="8" Value="{Binding ScanProgressPercent, Mode=OneWay}" Maximum="100"
                                                  Background="#1E293B" Foreground="{StaticResource AccentEmerald}" BorderThickness="0"/>
                                 </Grid>
                                 <TextBlock Text="{Binding ScanDetailText}" FontSize="11.5" Foreground="{StaticResource TextMuted}" Margin="0,5,0,0"/>
@@ -625,7 +625,7 @@
                                                 <TextBlock DockPanel.Dock="Right" Text="{Binding FreeDisplay}" FontSize="12" Foreground="{StaticResource TextSecondary}"/>
                                                 <TextBlock Text="{Binding DriveName}" FontWeight="SemiBold" FontSize="13"/>
                                             </DockPanel>
-                                            <ProgressBar Value="{Binding UsedPercent}" Maximum="100" Height="8" Background="#1E293B" Foreground="{StaticResource AccentCyan}" BorderThickness="0"/>
+                                            <ProgressBar Value="{Binding UsedPercent, Mode=OneWay}" Maximum="100" Height="8" Background="#1E293B" Foreground="{StaticResource AccentCyan}" BorderThickness="0"/>
                                         </StackPanel>
                                     </DataTemplate>
                                 </ItemsControl.ItemTemplate>
@@ -756,7 +756,7 @@
                                     <Button DockPanel.Dock="Right" Content="Generate Strong Password" Style="{StaticResource SecondaryButton}" Command="{Binding GeneratePasswordCommand}"/>
                                     <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                                         <TextBlock Text="Generated: " Foreground="{StaticResource TextSecondary}" VerticalAlignment="Center"/>
-                                        <TextBox Text="{Binding GeneratedPassword}" FontFamily="Consolas" Width="260" IsReadOnly="True" Margin="6,0,12,0"/>
+                                        <TextBox Text="{Binding GeneratedPassword, Mode=OneWay}" FontFamily="Consolas" Width="260" IsReadOnly="True" Margin="6,0,12,0"/>
                                         <TextBlock Text="{Binding PasswordStrengthLabel}" Foreground="{StaticResource AccentEmerald}" FontWeight="SemiBold" VerticalAlignment="Center"/>
                                     </StackPanel>
                                 </DockPanel>
