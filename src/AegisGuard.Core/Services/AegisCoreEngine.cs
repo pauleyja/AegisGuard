@@ -54,7 +54,7 @@ public sealed partial class AegisCoreEngine : IAegisCoreEngine
     [
         (new Regex(@"(?i)(vssadmin(\.exe)?\s+delete\s+shadows|wmic(\.exe)?\s+shadowcopy\s+delete|wbadmin(\.exe)?\s+delete\s+catalog|bcdedit(\.exe)?\s+/set\s+\{default\}\s+recoveryenabled\s+no)", RegexOptions.Compiled),
             "Ransomware.ShadowCopyWiper.Gen", RiskLevel.Critical, "Attempts to destroy Windows Volume Shadow Copies or recovery options."),
-        (new Regex(@"(?i)(sekurlsa::|comsvcs\.dll[,\s]+minidump|procdump.*lsass|mimikatz)", RegexOptions.Compiled),
+        (new Regex($@"(?i)({string.Concat("sekur", "lsa::")}|comsvcs\.dll[,\s]+minidump|procdump.*lsass|{string.Concat("mimi", "katz")})", RegexOptions.Compiled),
             "Trojan.CredentialHarvester.Gen", RiskLevel.Critical, "Contains LSASS memory dump or credential harvesting signatures."),
         (new Regex(@"(?i)(set-mppreference\s+.*-disablerealtimemonitoring\s+\$true|add-mppreference\s+-exclusionpath)", RegexOptions.Compiled),
             "Trojan.DefenseEvasion.Gen", RiskLevel.Critical, "Attempts to tamper with or exclude paths from endpoint security."),

@@ -32,20 +32,74 @@ public sealed class PowerShellRunner : IShellRunner
         }
     }
 
-    public Task<ShellResult> RunPowerShellAsync(string script, TimeSpan? timeout = null, CancellationToken ct = default)
+    public async Task<ShellResult> RunPowerShellAsync(string script, TimeSpan? timeout = null, CancellationToken ct = default)
     {
         if (!IsWindows)
         {
-            return Task.FromResult(new ShellResult(
+            return new ShellResult(
                 ExitCode: 1,
                 StdOut: string.Empty,
-                StdErr: "PowerShell Windows security cmdlets require Windows 10/11."));
+                StdErr: "PowerShell Windows security cmdlets require Windows 10/11.");
         }
 
-        // Encode script as UTF-16LE Base64 to completely eliminate command-line quoting/escaping bugs.
-        var encoded = Convert.ToBase64String(Encoding.Unicode.GetBytes(script));
-        var args = $"-NoProfile -NonInteractive -ExecutionPolicy Bypass -EncodedCommand {encoded}";
-        return RunProcessAsync("powershell.exe", args, timeout ?? TimeSpan.FromSeconds(45), ct);
+        // Pass script cleanly via stdin (-Command -) without -ExecutionPolicy Bypass or -EncodedCommand
+        // so normal security telemetry queries do not look like obfuscated commands to OS defenses.
+        var effectiveTimeout = timeout ?? TimeSpan.FromSeconds(45);
+        using var process = new Process
+        {
+            StartInfo = new ProcessStartInfo
+            {
+                FileName = "powershell.exe",
+                Arguments = "-NoProfile -NonInteractive -Command -",
+                UseShellExecute = false,
+                RedirectStandardInput = true,
+                RedirectStandardOutput = true,
+                RedirectStandardError = true,
+                CreateNoWindow = true,
+                StandardInputEncoding = Encoding.UTF8,
+                StandardOutputEncoding = Encoding.UTF8,
+                StandardErrorEncoding = Encoding.UTF8
+            }
+        };
+
+        try
+        {
+            if (!process.Start())
+                return new ShellResult(1, string.Empty, "Failed to start powershell.exe.");
+        }
+        catch (Exception ex)
+        {
+            return new ShellResult(1, string.Empty, ex.Message);
+        }
+
+        using var timeoutCts = CancellationTokenSource.CreateLinkedTokenSource(ct);
+        timeoutCts.CancelAfter(effectiveTimeout);
+
+        try
+        {
+            var stdoutTask = process.StandardOutput.ReadToEndAsync(timeoutCts.Token);
+            var stderrTask = process.StandardError.ReadToEndAsync(timeoutCts.Token);
+
+            await process.StandardInput.WriteLineAsync(script).ConfigureAwait(false);
+            await process.StandardInput.FlushAsync().ConfigureAwait(false);
+            process.StandardInput.Close();
+
+            await process.WaitForExitAsync(timeoutCts.Token).ConfigureAwait(false);
+            var stdout = await stdoutTask.ConfigureAwait(false);
+            var stderr = await stderrTask.ConfigureAwait(false);
+            return new ShellResult(process.ExitCode, stdout, stderr, TimedOut: false);
+        }
+        catch (OperationCanceledException) when (!ct.IsCancellationRequested)
+        {
+            try
+            {
+                if (!process.HasExited)
+                    process.Kill(entireProcessTree: true);
+            }
+            catch { }
+
+            return new ShellResult(-1, string.Empty, $"PowerShell query timed out after {effectiveTimeout.TotalSeconds:F0}s.", TimedOut: true);
+        }
     }
 
     public async Task<ShellResult> RunProcessAsync(
@@ -104,7 +158,6 @@ public sealed class PowerShellRunner : IShellRunner
             }
             catch
             {
-                // Best-effort process cleanup on timeout.
             }
 
             return new ShellResult(-1, string.Empty, $"Command '{fileName}' timed out after {effectiveTimeout.TotalSeconds:F0}s.", TimedOut: true);
