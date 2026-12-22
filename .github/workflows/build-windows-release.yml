@@ -1,0 +1,115 @@
+name: Build Windows EXE & MSI Release
+
+on:
+  push:
+    branches: [ main ]
+    tags: [ 'v*' ]
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Release version (e.g. 1.0.0)'
+        required: false
+        default: '1.0.0'
+      create_release:
+        description: 'Publish a GitHub Release with EXE and MSI attached'
+        type: boolean
+        required: false
+        default: true
+
+permissions:
+  contents: write
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 8 SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Resolve build version
+        id: ver
+        shell: pwsh
+        run: |
+          if ("${{ github.ref_type }}" -eq "tag") {
+            $v = "${{ github.ref_name }}".TrimStart('v')
+          } elseif ("${{ inputs.version }}") {
+            $v = "${{ inputs.version }}".TrimStart('v')
+          } else {
+            $v = "1.0.${{ github.run_number }}"
+          }
+          if ($v -notmatch '^\d+\.\d+\.\d+$') {
+            $v = "1.0.0"
+          }
+          "version=$v" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
+          Write-Host "Building AegisGuard v$v"
+
+      - name: Run unit tests
+        run: dotnet test tests/AegisGuard.Core.Tests/AegisGuard.Core.Tests.csproj -c Release --nologo
+
+      - name: Publish standalone single-file AegisGuard.exe (win-x64)
+        shell: pwsh
+        run: |
+          $v = "${{ steps.ver.outputs.version }}"
+          dotnet publish src/AegisGuard.App/AegisGuard.App.csproj `
+            -c Release `
+            -r win-x64 `
+            --self-contained true `
+            -p:PublishSingleFile=true `
+            -p:IncludeNativeLibrariesForSelfExtract=true `
+            -p:DebugType=none `
+            -p:DebugSymbols=false `
+            -p:Version=$v `
+            -o publish/win-x64 `
+            --nologo
+
+          New-Item -ItemType Directory -Force -Path release-assets | Out-Null
+          Copy-Item publish/win-x64/AegisGuard.exe "release-assets/AegisGuard-$v-win-x64.exe"
+
+      - name: Install WiX Toolset v5
+        shell: pwsh
+        run: dotnet tool install --global wix --version 5.0.2
+
+      - name: Build Windows Installer MSI (win-x64)
+        shell: pwsh
+        run: |
+          $v = "${{ steps.ver.outputs.version }}"
+          $publishDir = (Resolve-Path "publish/win-x64").Path
+          $msiOut = "release-assets/AegisGuard-Setup-$v-x64.msi"
+          wix build installer/Package.wxs `
+            -arch x64 `
+            -d ProductVersion=$v `
+            -d PublishDir="$publishDir" `
+            -o "$msiOut"
+
+      - name: Generate SHA-256 Checksums
+        shell: pwsh
+        run: |
+          Get-ChildItem release-assets -File | ForEach-Object {
+            $hash = (Get-FileHash $_.FullName -Algorithm SHA256).Hash.ToLowerInvariant()
+            "$hash  $($_.Name)"
+          } | Out-File -FilePath release-assets/SHA256SUMS.txt -Encoding utf8
+          Get-Content release-assets/SHA256SUMS.txt
+
+      - name: Upload EXE & MSI Build Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: AegisGuard-Windows-${{ steps.ver.outputs.version }}
+          path: release-assets/*
+
+      - name: Publish GitHub Release
+        if: github.ref_type == 'tag' || (github.event_name == 'workflow_dispatch' && inputs.create_release == true)
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v${{ steps.ver.outputs.version }}
+          name: AegisGuard v${{ steps.ver.outputs.version }}
+          generate_release_notes: true
+          files: |
+            release-assets/*.exe
+            release-assets/*.msi
+            release-assets/SHA256SUMS.txt

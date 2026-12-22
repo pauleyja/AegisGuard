@@ -1,0 +1,54 @@
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
+  <Package Name="AegisGuard Endpoint Security"
+           Manufacturer="AegisGuard Security"
+           Version="$(var.ProductVersion)"
+           UpgradeCode="B6B9B9C4-4F62-4C6B-9E88-7D1E79C2B210"
+           Scope="perMachine">
+
+    <MajorUpgrade DowngradeErrorMessage="A newer version of [ProductName] is already installed." />
+    <MediaTemplate EmbedCab="yes" />
+
+    <Feature Id="MainFeature" Title="AegisGuard Endpoint Security" Level="1">
+      <ComponentGroupRef Id="PublishedFiles" />
+      <ComponentRef Id="StartMenuShortcut" />
+      <ComponentRef Id="DesktopShortcut" />
+    </Feature>
+
+    <StandardDirectory Id="ProgramFiles64Folder">
+      <Directory Id="INSTALLFOLDER" Name="AegisGuard" />
+    </StandardDirectory>
+
+    <StandardDirectory Id="ProgramMenuFolder">
+      <Directory Id="ApplicationProgramsFolder" Name="AegisGuard" />
+    </StandardDirectory>
+
+    <StandardDirectory Id="DesktopFolder" />
+
+    <ComponentGroup Id="PublishedFiles" Directory="INSTALLFOLDER">
+      <Files Include="$(var.PublishDir)\**" />
+    </ComponentGroup>
+
+    <DirectoryRef Id="ApplicationProgramsFolder">
+      <Component Id="StartMenuShortcut" Guid="A73C5C41-19A7-4A43-957F-2F2A9860D2D3">
+        <Shortcut Id="AegisGuardStartMenuShortcut"
+                  Name="AegisGuard Endpoint Security"
+                  Description="Unified Consumer AV and Huntress-Style Endpoint Defense"
+                  Target="[INSTALLFOLDER]AegisGuard.exe"
+                  WorkingDirectory="INSTALLFOLDER" />
+        <RemoveFolder Id="RemoveApplicationProgramsFolder" Directory="ApplicationProgramsFolder" On="uninstall" />
+        <RegistryValue Root="HKCU" Key="Software\AegisGuard" Name="StartMenuShortcut" Type="integer" Value="1" KeyPath="yes" />
+      </Component>
+    </DirectoryRef>
+
+    <DirectoryRef Id="DesktopFolder">
+      <Component Id="DesktopShortcut" Guid="91B1E12D-9825-4B09-86E3-9D604E4E28A8">
+        <Shortcut Id="AegisGuardDesktopShortcut"
+                  Name="AegisGuard"
+                  Description="Launch AegisGuard Endpoint Security"
+                  Target="[INSTALLFOLDER]AegisGuard.exe"
+                  WorkingDirectory="INSTALLFOLDER" />
+        <RegistryValue Root="HKCU" Key="Software\AegisGuard" Name="DesktopShortcut" Type="integer" Value="1" KeyPath="yes" />
+      </Component>
+    </DirectoryRef>
+  </Package>
+</Wix>
