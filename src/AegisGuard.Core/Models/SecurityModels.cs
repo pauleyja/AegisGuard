@@ -84,18 +84,36 @@ public sealed class FileScanResult
 public sealed class ProcessThreatInfo
 {
     public int ProcessId { get; set; }
+    public int ParentProcessId { get; set; }
+    public string ParentProcessName { get; set; } = string.Empty;
     public string ProcessName { get; set; } = string.Empty;
     public string ExecutablePath { get; set; } = string.Empty;
     public string CommandLine { get; set; } = string.Empty;
     public string UserName { get; set; } = string.Empty;
     public double MemoryMb { get; set; }
+    public string MitreTechnique { get; set; } = string.Empty;
     public RiskLevel RiskLevel { get; set; } = RiskLevel.Clean;
     public int RiskScore { get; set; }
     public List<string> RiskReasons { get; set; } = new();
 
+    public string ProcessTreeDisplay => string.IsNullOrWhiteSpace(ParentProcessName)
+        ? ProcessName
+        : $"{ParentProcessName} -> {ProcessName}";
+
     public string RiskReasonsSummary => RiskReasons.Count == 0
         ? "Normal process behavior"
         : string.Join("; ", RiskReasons);
+}
+
+public sealed class EventLogAlert
+{
+    public DateTime TimestampUtc { get; set; } = DateTime.UtcNow;
+    public string LogChannel { get; set; } = string.Empty;
+    public int EventId { get; set; }
+    public string MitreTechnique { get; set; } = string.Empty;
+    public RiskLevel Severity { get; set; } = RiskLevel.Medium;
+    public string Title { get; set; } = string.Empty;
+    public string Details { get; set; } = string.Empty;
 }
 
 public sealed class ActiveConnectionInfo

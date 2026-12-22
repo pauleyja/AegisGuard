@@ -573,7 +573,7 @@ public sealed partial class AegisCoreEngine : IAegisCoreEngine
             return false;
 
         var peOffset = BitConverter.ToInt32(data.Slice(60, 4));
-        if (peOffset < 0 || peOffset + 4 > data.Length)
+        if (peOffset < 0 || peOffset > data.Length - 4)
             return false;
 
         return data[peOffset] == (byte)'P' &&
@@ -582,12 +582,43 @@ public sealed partial class AegisCoreEngine : IAegisCoreEngine
                data[peOffset + 3] == 0;
     }
 
-    private void OnRealTimeFileEvent(object sender, FileSystemEventArgs e) => ScheduleRealTimeScan(e.FullPath);
-    private void OnRealTimeFileRenamed(object sender, RenamedEventArgs e) => ScheduleRealTimeScan(e.FullPath);
+    private void OnRealTimeFileEvent(object sender, FileSystemEventArgs e)
+    {
+        try
+        {
+            if (!string.IsNullOrWhiteSpace(e.FullPath))
+                ScheduleRealTimeScan(e.FullPath);
+        }
+        catch
+        {
+        }
+    }
+
+    private void OnRealTimeFileRenamed(object sender, RenamedEventArgs e)
+    {
+        try
+        {
+            if (!string.IsNullOrWhiteSpace(e.FullPath))
+                ScheduleRealTimeScan(e.FullPath);
+        }
+        catch
+        {
+        }
+    }
 
     private void ScheduleRealTimeScan(string fullPath)
     {
-        if (!ScannableExtensions.Contains(Path.GetExtension(fullPath)))
+        string ext;
+        try
+        {
+            ext = Path.GetExtension(fullPath);
+        }
+        catch
+        {
+            return;
+        }
+
+        if (!ScannableExtensions.Contains(ext))
             return;
 
         lock (_sync)
@@ -600,12 +631,19 @@ public sealed partial class AegisCoreEngine : IAegisCoreEngine
 
         _ = Task.Run(async () =>
         {
-            await Task.Delay(250).ConfigureAwait(false);
-            var detection = await ScanFileAsync(fullPath).ConfigureAwait(false);
-            if (detection is not null && AutoQuarantineCritical && detection.Severity == RiskLevel.Critical)
+            try
             {
-                var qRes = await QuarantineFileAsync(detection.FilePath, detection.ThreatName).ConfigureAwait(false);
-                detection.IsQuarantined = qRes.Success;
+                await Task.Delay(250).ConfigureAwait(false);
+                var detection = await ScanFileAsync(fullPath).ConfigureAwait(false);
+                if (detection is not null && AutoQuarantineCritical && detection.Severity == RiskLevel.Critical)
+                {
+                    var qRes = await QuarantineFileAsync(detection.FilePath, detection.ThreatName).ConfigureAwait(false);
+                    detection.IsQuarantined = qRes.Success;
+                }
+            }
+            catch
+            {
+                // Never allow background watcher errors to terminate the host process.
             }
         });
     }
@@ -620,7 +658,14 @@ public sealed partial class AegisCoreEngine : IAegisCoreEngine
                 _detections.RemoveRange(200, _detections.Count - 200);
         }
 
-        ThreatDetected?.Invoke(this, detection);
+        try
+        {
+            ThreatDetected?.Invoke(this, detection);
+        }
+        catch
+        {
+        }
+
         return detection;
     }
 
@@ -639,7 +684,6 @@ public sealed partial class AegisCoreEngine : IAegisCoreEngine
         {
             Path.Combine(userProfile, "Downloads"),
             Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory),
-            Path.GetTempPath(),
             Environment.GetFolderPath(Environment.SpecialFolder.Startup)
         };
 

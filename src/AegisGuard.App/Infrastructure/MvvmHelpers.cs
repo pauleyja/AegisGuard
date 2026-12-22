@@ -43,7 +43,17 @@ public sealed class RelayCommand : ICommand
 
     public bool CanExecute(object? parameter) => _canExecute?.Invoke(parameter) ?? true;
 
-    public void Execute(object? parameter) => _execute(parameter);
+    public void Execute(object? parameter)
+    {
+        try
+        {
+            _execute(parameter);
+        }
+        catch (Exception ex)
+        {
+            CrashLogger.Log("RelayCommand", ex);
+        }
+    }
 
     public void RaiseCanExecuteChanged() => CanExecuteChanged?.Invoke(this, EventArgs.Empty);
 }
@@ -52,17 +62,19 @@ public sealed class AsyncRelayCommand : ICommand
 {
     private readonly Func<object?, Task> _execute;
     private readonly Predicate<object?>? _canExecute;
+    private readonly Action<Exception>? _onError;
     private bool _isRunning;
 
-    public AsyncRelayCommand(Func<Task> execute, Func<bool>? canExecute = null)
-        : this(_ => execute(), canExecute is null ? null : _ => canExecute())
+    public AsyncRelayCommand(Func<Task> execute, Func<bool>? canExecute = null, Action<Exception>? onError = null)
+        : this(_ => execute(), canExecute is null ? null : _ => canExecute(), onError)
     {
     }
 
-    public AsyncRelayCommand(Func<object?, Task> execute, Predicate<object?>? canExecute = null)
+    public AsyncRelayCommand(Func<object?, Task> execute, Predicate<object?>? canExecute = null, Action<Exception>? onError = null)
     {
         _execute = execute;
         _canExecute = canExecute;
+        _onError = onError;
     }
 
     public event EventHandler? CanExecuteChanged;
@@ -80,6 +92,11 @@ public sealed class AsyncRelayCommand : ICommand
         {
             await _execute(parameter);
         }
+        catch (Exception ex)
+        {
+            CrashLogger.Log("AsyncRelayCommand", ex);
+            _onError?.Invoke(ex);
+        }
         finally
         {
             _isRunning = false;
@@ -88,6 +105,30 @@ public sealed class AsyncRelayCommand : ICommand
     }
 
     public void RaiseCanExecuteChanged() => CanExecuteChanged?.Invoke(this, EventArgs.Empty);
+}
+
+public static class CrashLogger
+{
+    public static string LogFilePath => System.IO.Path.Combine(
+        Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
+        "ReconDefender",
+        "crash.log");
+
+    public static void Log(string source, Exception? ex)
+    {
+        try
+        {
+            var dir = System.IO.Path.GetDirectoryName(LogFilePath);
+            if (!string.IsNullOrEmpty(dir))
+                System.IO.Directory.CreateDirectory(dir);
+
+            var entry = $"[{DateTime.UtcNow:yyyy-MM-dd HH:mm:ss} UTC] [{source}] {ex?.GetType().FullName}: {ex?.Message}{Environment.NewLine}{ex?.StackTrace}{Environment.NewLine}{new string('-', 60)}{Environment.NewLine}";
+            System.IO.File.AppendAllText(LogFilePath, entry);
+        }
+        catch
+        {
+        }
+    }
 }
 
 public static class ElevationHelper
@@ -112,7 +153,6 @@ public static class ElevationHelper
         }
         catch
         {
-            // User declined UAC prompt or unsupported environment.
             return false;
         }
     }

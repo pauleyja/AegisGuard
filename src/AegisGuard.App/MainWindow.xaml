@@ -195,7 +195,7 @@
                         <Border Grid.Column="0" Style="{StaticResource CardBorder}" Margin="0,0,10,0">
                             <StackPanel>
                                 <TextBlock Text="7-Stage Smart Scan Breakdown" FontSize="15" FontWeight="SemiBold" Margin="0,0,0,10"/>
-                                <DataGrid ItemsSource="{Binding SmartScanStages}" MinHeight="240" MaxHeight="310" RowHeight="NaN">
+                                <DataGrid ItemsSource="{Binding SmartScanStages}" MinHeight="240" MaxHeight="310" RowHeight="Auto">
                                     <DataGrid.Columns>
                                         <DataGridTextColumn Header="Module" Binding="{Binding StageName}" Width="195"/>
                                         <DataGridTemplateColumn Header="Status" Width="78">
@@ -323,17 +323,17 @@
                                 </StackPanel>
                             </DockPanel>
                             <UniformGrid Columns="4">
-                                <Button Content="{Binding OsShieldStatus.AllFirewallsEnabled, StringFormat=Firewall All: {0}}" Style="{StaticResource SecondaryButton}" Command="{Binding ToggleHardeningCommand}" CommandParameter="WindowsFirewallAllProfiles" Margin="0,0,8,0"/>
-                                <Button Content="{Binding OsShieldStatus.ControlledFolderAccessEnabled, StringFormat=Folder Lock: {0}}" Style="{StaticResource SecondaryButton}" Command="{Binding ToggleHardeningCommand}" CommandParameter="ControlledFolderAccess" Margin="4,0,4,0"/>
-                                <Button Content="{Binding OsShieldStatus.PuaProtectionEnabled, StringFormat=PUA Block: {0}}" Style="{StaticResource SecondaryButton}" Command="{Binding ToggleHardeningCommand}" CommandParameter="PuaProtection" Margin="4,0,4,0"/>
-                                <Button Content="{Binding OsShieldStatus.NetworkProtectionEnabled, StringFormat=Net Guard: {0}}" Style="{StaticResource SecondaryButton}" Command="{Binding ToggleHardeningCommand}" CommandParameter="NetworkProtection" Margin="8,0,0,0"/>
+                                <Button Content="{Binding OsShieldStatus.AllFirewallsEnabled}" ContentStringFormat="Firewall All: {0}" Style="{StaticResource SecondaryButton}" Command="{Binding ToggleHardeningCommand}" CommandParameter="WindowsFirewallAllProfiles" Margin="0,0,8,0"/>
+                                <Button Content="{Binding OsShieldStatus.ControlledFolderAccessEnabled}" ContentStringFormat="Folder Lock: {0}" Style="{StaticResource SecondaryButton}" Command="{Binding ToggleHardeningCommand}" CommandParameter="ControlledFolderAccess" Margin="4,0,4,0"/>
+                                <Button Content="{Binding OsShieldStatus.PuaProtectionEnabled}" ContentStringFormat="PUA Block: {0}" Style="{StaticResource SecondaryButton}" Command="{Binding ToggleHardeningCommand}" CommandParameter="PuaProtection" Margin="4,0,4,0"/>
+                                <Button Content="{Binding OsShieldStatus.NetworkProtectionEnabled}" ContentStringFormat="Net Guard: {0}" Style="{StaticResource SecondaryButton}" Command="{Binding ToggleHardeningCommand}" CommandParameter="NetworkProtection" Margin="8,0,0,0"/>
                             </UniformGrid>
                         </StackPanel>
                     </Border>
                 </StackPanel>
             </ScrollViewer>
 
-            <!-- TAB 2: BEHAVIORAL PROCESS GUARD, ACTIVE SOCKETS & SYSTEM ROLLBACK -->
+            <!-- TAB 2: BEHAVIORAL PROCESS GUARD, MITRE ATT&CK TREE, EVENT LOGS & SYSTEM ROLLBACK -->
             <Grid Visibility="{Binding SelectedTabIndex, Converter={StaticResource TabVisConverter}, ConverterParameter=2}" Margin="24,20">
                 <Grid.RowDefinitions>
                     <RowDefinition Height="Auto"/>
@@ -345,58 +345,83 @@
                     <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
                         <Button Content="Create System Rollback Point" Style="{StaticResource SecondaryButton}" Command="{Binding CreateRestorePointCommand}" Margin="0,0,8,0"/>
                         <Button Content="Terminate Selected Process" Style="{StaticResource DangerButton}" Command="{Binding TerminateProcessCommand}" Margin="0,0,8,0"/>
-                        <Button Content="Scan Processes &amp; Sockets" Style="{StaticResource PrimaryButton}" Command="{Binding ScanProcessesCommand}"/>
+                        <Button Content="Hunt Processes, Sockets &amp; Logs" Style="{StaticResource PrimaryButton}" Command="{Binding ScanProcessesCommand}"/>
                     </StackPanel>
                     <StackPanel>
-                        <TextBlock Text="Behavioral Process Guard &amp; Rollback Defense" FontSize="22" FontWeight="Bold"/>
-                        <TextBlock Text="Monitors live processes for shadow-copy wiping, system-name masquerading, obfuscated scripts, and active network sockets." FontSize="12.5" Foreground="{StaticResource TextSecondary}" Margin="0,3,0,0"/>
+                        <TextBlock Text="Behavioral Process Guard, MITRE Tree &amp; Event Log EDR" FontSize="22" FontWeight="Bold"/>
+                        <TextBlock Text="Tracks parent-child process spawns, shadow-copy wiping, masquerading, Windows Event Logs (7045/4104), and live TCP sockets." FontSize="12.5" Foreground="{StaticResource TextSecondary}" Margin="0,3,0,0"/>
                     </StackPanel>
                 </DockPanel>
 
                 <Border Grid.Row="1" Style="{StaticResource CardBorder}" Margin="0,0,0,12" Padding="14">
                     <DockPanel>
-                        <TextBlock DockPanel.Dock="Top" Text="Live Process Behavioral Analysis" FontSize="14" FontWeight="SemiBold" Margin="0,0,0,8"/>
+                        <TextBlock DockPanel.Dock="Top" Text="Live Process Tree &amp; MITRE ATT&amp;CK Behavioral Analysis" FontSize="14" FontWeight="SemiBold" Margin="0,0,0,8"/>
                         <DataGrid ItemsSource="{Binding RunningProcesses}" SelectedItem="{Binding SelectedProcess}">
                             <DataGrid.Columns>
-                                <DataGridTemplateColumn Header="Risk" Width="85">
+                                <DataGridTemplateColumn Header="Risk" Width="78">
                                     <DataGridTemplateColumn.CellTemplate>
                                         <DataTemplate>
                                             <TextBlock Text="{Binding RiskLevel}" FontWeight="Bold" Foreground="{Binding RiskLevel, Converter={StaticResource RiskBrushConverter}}"/>
                                         </DataTemplate>
                                     </DataGridTemplateColumn.CellTemplate>
                                 </DataGridTemplateColumn>
-                                <DataGridTextColumn Header="PID" Binding="{Binding ProcessId}" Width="65"/>
-                                <DataGridTextColumn Header="Process" Binding="{Binding ProcessName}" Width="160"/>
-                                <DataGridTextColumn Header="RAM (MB)" Binding="{Binding MemoryMb}" Width="80"/>
-                                <DataGridTextColumn Header="Behavioral Assessment" Binding="{Binding RiskReasonsSummary}" Width="260"/>
+                                <DataGridTextColumn Header="MITRE" Binding="{Binding MitreTechnique}" Width="88"/>
+                                <DataGridTextColumn Header="PID" Binding="{Binding ProcessId}" Width="60"/>
+                                <DataGridTextColumn Header="Process Tree (Parent -> Child)" Binding="{Binding ProcessTreeDisplay}" Width="210"/>
+                                <DataGridTextColumn Header="Behavioral Assessment" Binding="{Binding RiskReasonsSummary}" Width="250"/>
                                 <DataGridTextColumn Header="Command Line" Binding="{Binding CommandLine}" Width="*"/>
                             </DataGrid.Columns>
                         </DataGrid>
                     </DockPanel>
                 </Border>
 
-                <Border Grid.Row="2" Style="{StaticResource CardBorder}" Padding="14">
-                    <DockPanel>
-                        <TextBlock DockPanel.Dock="Top" Text="Active Outbound &amp; Listening TCP Connections" FontSize="14" FontWeight="SemiBold" Margin="0,0,0,8"/>
-                        <DataGrid ItemsSource="{Binding ActiveConnections}">
-                            <DataGrid.Columns>
-                                <DataGridTemplateColumn Header="Risk" Width="80">
-                                    <DataGridTemplateColumn.CellTemplate>
-                                        <DataTemplate>
-                                            <TextBlock Text="{Binding RiskLevel}" FontWeight="Bold" Foreground="{Binding RiskLevel, Converter={StaticResource RiskBrushConverter}}"/>
-                                        </DataTemplate>
-                                    </DataGridTemplateColumn.CellTemplate>
-                                </DataGridTemplateColumn>
-                                <DataGridTextColumn Header="Process" Binding="{Binding ProcessName}" Width="150"/>
-                                <DataGridTextColumn Header="PID" Binding="{Binding ProcessId}" Width="65"/>
-                                <DataGridTextColumn Header="Remote IP" Binding="{Binding RemoteAddress}" Width="140"/>
-                                <DataGridTextColumn Header="Port" Binding="{Binding RemotePort}" Width="65"/>
-                                <DataGridTextColumn Header="State" Binding="{Binding State}" Width="95"/>
-                                <DataGridTextColumn Header="Notes" Binding="{Binding RiskNote}" Width="*"/>
-                            </DataGrid.Columns>
-                        </DataGrid>
-                    </DockPanel>
-                </Border>
+                <Grid Grid.Row="2">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="1.15*"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <Border Grid.Column="0" Style="{StaticResource CardBorder}" Margin="0,0,8,0" Padding="14">
+                        <DockPanel>
+                            <TextBlock DockPanel.Dock="Top" Text="Active Outbound &amp; Listening TCP Sockets" FontSize="14" FontWeight="SemiBold" Margin="0,0,0,8"/>
+                            <DataGrid ItemsSource="{Binding ActiveConnections}">
+                                <DataGrid.Columns>
+                                    <DataGridTemplateColumn Header="Risk" Width="72">
+                                        <DataGridTemplateColumn.CellTemplate>
+                                            <DataTemplate>
+                                                <TextBlock Text="{Binding RiskLevel}" FontWeight="Bold" Foreground="{Binding RiskLevel, Converter={StaticResource RiskBrushConverter}}"/>
+                                            </DataTemplate>
+                                        </DataGridTemplateColumn.CellTemplate>
+                                    </DataGridTemplateColumn>
+                                    <DataGridTextColumn Header="Process" Binding="{Binding ProcessName}" Width="125"/>
+                                    <DataGridTextColumn Header="Remote IP" Binding="{Binding RemoteAddress}" Width="120"/>
+                                    <DataGridTextColumn Header="Port" Binding="{Binding RemotePort}" Width="55"/>
+                                    <DataGridTextColumn Header="Notes" Binding="{Binding RiskNote}" Width="*"/>
+                                </DataGrid.Columns>
+                            </DataGrid>
+                        </DockPanel>
+                    </Border>
+
+                    <Border Grid.Column="1" Style="{StaticResource CardBorder}" Margin="8,0,0,0" Padding="14">
+                        <DockPanel>
+                            <TextBlock DockPanel.Dock="Top" Text="Windows Event Log EDR Alerts (Service 7045 / PS 4104)" FontSize="14" FontWeight="SemiBold" Margin="0,0,0,8"/>
+                            <DataGrid ItemsSource="{Binding EventLogAlerts}">
+                                <DataGrid.Columns>
+                                    <DataGridTemplateColumn Header="Severity" Width="72">
+                                        <DataGridTemplateColumn.CellTemplate>
+                                            <DataTemplate>
+                                                <TextBlock Text="{Binding Severity}" FontWeight="Bold" Foreground="{Binding Severity, Converter={StaticResource RiskBrushConverter}}"/>
+                                            </DataTemplate>
+                                        </DataGridTemplateColumn.CellTemplate>
+                                    </DataGridTemplateColumn>
+                                    <DataGridTextColumn Header="ID" Binding="{Binding EventId}" Width="52"/>
+                                    <DataGridTextColumn Header="MITRE" Binding="{Binding MitreTechnique}" Width="82"/>
+                                    <DataGridTextColumn Header="Alert" Binding="{Binding Title}" Width="*"/>
+                                </DataGrid.Columns>
+                            </DataGrid>
+                        </DockPanel>
+                    </Border>
+                </Grid>
             </Grid>
 
             <!-- TAB 3: PERSISTENCE HUNTER -->

@@ -360,77 +360,100 @@ public sealed class RansomwareCanaryService : IRansomwareCanaryService
 
     private void OnFileChanged(object sender, FileSystemEventArgs e)
     {
-        var canary = FindCanary(e.FullPath);
-        if (canary is null || IsDebounced(e.FullPath))
-            return;
-
-        _ = Task.Run(async () =>
+        try
         {
-            try
-            {
-                await Task.Delay(120).ConfigureAwait(false);
-                if (!File.Exists(canary.FilePath))
-                    return;
+            var canary = FindCanary(e.FullPath);
+            if (canary is null || IsDebounced(e.FullPath))
+                return;
 
-                var bytes = await File.ReadAllBytesAsync(canary.FilePath).ConfigureAwait(false);
-                var currentHash = ComputeSha256(bytes);
-                if (string.Equals(currentHash, canary.ExpectedSha256, StringComparison.OrdinalIgnoreCase))
-                    return;
-
-                canary.CurrentSha256 = currentHash;
-                canary.Status = CanaryStatus.Compromised;
-                await RaiseAlertAsync(
-                    canary,
-                    "Modified/Encrypted",
-                    $"Real-time canary trip! '{Path.GetFileName(canary.FilePath)}' was modified outside AegisGuard.").ConfigureAwait(false);
-                StatusChanged?.Invoke(this, EventArgs.Empty);
-            }
-            catch
+            _ = Task.Run(async () =>
             {
-                // File may be locked by encrypting process — still alert!
-                canary.Status = CanaryStatus.Compromised;
-                await RaiseAlertAsync(
-                    canary,
-                    "Locked/Modified",
-                    $"Real-time canary trip! '{Path.GetFileName(canary.FilePath)}' was modified and locked.").ConfigureAwait(false);
-                StatusChanged?.Invoke(this, EventArgs.Empty);
-            }
-        });
+                try
+                {
+                    await Task.Delay(120).ConfigureAwait(false);
+                    if (!File.Exists(canary.FilePath))
+                        return;
+
+                    var bytes = await File.ReadAllBytesAsync(canary.FilePath).ConfigureAwait(false);
+                    var currentHash = ComputeSha256(bytes);
+                    if (string.Equals(currentHash, canary.ExpectedSha256, StringComparison.OrdinalIgnoreCase))
+                        return;
+
+                    canary.CurrentSha256 = currentHash;
+                    canary.Status = CanaryStatus.Compromised;
+                    await RaiseAlertAsync(
+                        canary,
+                        "Modified/Encrypted",
+                        $"Real-time canary trip! '{Path.GetFileName(canary.FilePath)}' was modified outside ReconDefender.").ConfigureAwait(false);
+                    StatusChanged?.Invoke(this, EventArgs.Empty);
+                }
+                catch
+                {
+                    try
+                    {
+                        canary.Status = CanaryStatus.Compromised;
+                        await RaiseAlertAsync(
+                            canary,
+                            "Locked/Modified",
+                            $"Real-time canary trip! '{Path.GetFileName(canary.FilePath)}' was modified and locked.").ConfigureAwait(false);
+                        StatusChanged?.Invoke(this, EventArgs.Empty);
+                    }
+                    catch { }
+                }
+            });
+        }
+        catch { }
     }
 
     private void OnFileDeleted(object sender, FileSystemEventArgs e)
     {
-        var canary = FindCanary(e.FullPath);
-        if (canary is null || IsDebounced(e.FullPath))
-            return;
-
-        canary.Status = CanaryStatus.Missing;
-        canary.CurrentSha256 = string.Empty;
-        _ = Task.Run(async () =>
+        try
         {
-            await RaiseAlertAsync(
-                canary,
-                "Deleted",
-                $"Real-time canary trip! '{Path.GetFileName(canary.FilePath)}' was deleted.").ConfigureAwait(false);
-            StatusChanged?.Invoke(this, EventArgs.Empty);
-        });
+            var canary = FindCanary(e.FullPath);
+            if (canary is null || IsDebounced(e.FullPath))
+                return;
+
+            canary.Status = CanaryStatus.Missing;
+            canary.CurrentSha256 = string.Empty;
+            _ = Task.Run(async () =>
+            {
+                try
+                {
+                    await RaiseAlertAsync(
+                        canary,
+                        "Deleted",
+                        $"Real-time canary trip! '{Path.GetFileName(canary.FilePath)}' was deleted.").ConfigureAwait(false);
+                    StatusChanged?.Invoke(this, EventArgs.Empty);
+                }
+                catch { }
+            });
+        }
+        catch { }
     }
 
     private void OnFileRenamed(object sender, RenamedEventArgs e)
     {
-        var canary = FindCanary(e.OldFullPath);
-        if (canary is null || IsDebounced(e.OldFullPath))
-            return;
-
-        canary.Status = CanaryStatus.Compromised;
-        _ = Task.Run(async () =>
+        try
         {
-            await RaiseAlertAsync(
-                canary,
-                "Renamed",
-                $"Real-time canary trip! '{Path.GetFileName(e.OldFullPath)}' was renamed to '{Path.GetFileName(e.FullPath)}' (typical ransomware extension append).").ConfigureAwait(false);
-            StatusChanged?.Invoke(this, EventArgs.Empty);
-        });
+            var canary = FindCanary(e.OldFullPath);
+            if (canary is null || IsDebounced(e.OldFullPath))
+                return;
+
+            canary.Status = CanaryStatus.Compromised;
+            _ = Task.Run(async () =>
+            {
+                try
+                {
+                    await RaiseAlertAsync(
+                        canary,
+                        "Renamed",
+                        $"Real-time canary trip! '{Path.GetFileName(e.OldFullPath)}' was renamed to '{Path.GetFileName(e.FullPath)}' (typical ransomware extension append).").ConfigureAwait(false);
+                    StatusChanged?.Invoke(this, EventArgs.Empty);
+                }
+                catch { }
+            });
+        }
+        catch { }
     }
 
     private async Task<CanaryAlert> RaiseAlertAsync(

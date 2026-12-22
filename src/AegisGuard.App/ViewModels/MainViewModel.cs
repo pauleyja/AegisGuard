@@ -189,9 +189,9 @@ public sealed class MainViewModel : ObservableObject
         ExportJsonReportCommand = new AsyncRelayCommand(ExportJsonReportAsync);
 
         _coreEngine.ThreatDetected += OnCoreThreatDetected;
-        _coreEngine.ShieldStateChanged += (_, _) => _dispatcher.Invoke(SyncCoreEngineState);
+        _coreEngine.ShieldStateChanged += (_, _) => RunOnUiThread(SyncCoreEngineState);
         _canaries.AlertRaised += OnCanaryAlertRaised;
-        _canaries.StatusChanged += (_, _) => _dispatcher.Invoke(() => { SyncCanariesFromService(); RecalculatePosture(); });
+        _canaries.StatusChanged += (_, _) => RunOnUiThread(() => { SyncCanariesFromService(); RecalculatePosture(); });
     }
 
     public bool IsElevated => _shell.IsElevated;
@@ -268,6 +268,7 @@ public sealed class MainViewModel : ObservableObject
     public ObservableCollection<QuarantineEntry> QuarantineItems { get; } = new();
     public ObservableCollection<ProcessThreatInfo> RunningProcesses { get; } = new();
     public ObservableCollection<ActiveConnectionInfo> ActiveConnections { get; } = new();
+    public ObservableCollection<EventLogAlert> EventLogAlerts { get; } = new();
     public ObservableCollection<FootholdItem> FilteredFootholds { get; } = new();
     public ObservableCollection<string> FootholdCategories { get; }
     public ObservableCollection<CanaryFile> Canaries { get; } = new();
@@ -595,20 +596,22 @@ public sealed class MainViewModel : ObservableObject
     private async Task ScanProcessesAndConnectionsAsync()
     {
         IsBusy = true;
-        StatusMessage = "Inspecting running process command lines & active TCP network sockets...";
+        StatusMessage = "Inspecting process trees, active TCP sockets & Windows Event Logs (7045 / 4104)...";
         try
         {
             var procsTask = _behavioralGuard.ScanRunningProcessesAsync();
             var connsTask = _behavioralGuard.GetActiveConnectionsAsync();
-            await Task.WhenAll(procsTask, connsTask);
+            var logsTask = _behavioralGuard.ScanWindowsEventLogsAsync();
+            await Task.WhenAll(procsTask, connsTask, logsTask);
 
             _allProcesses = procsTask.Result.ToList();
             ReplaceCollection(RunningProcesses, _allProcesses);
             ReplaceCollection(ActiveConnections, connsTask.Result);
+            ReplaceCollection(EventLogAlerts, logsTask.Result);
             await RefreshIncidentsAsync();
             RecalculatePosture();
             var flagged = _allProcesses.Count(p => p.RiskLevel >= RiskLevel.Medium);
-            StatusMessage = $"Behavioral Guard inspected {_allProcesses.Count} processes ({flagged} flagged) and {ActiveConnections.Count} active sockets.";
+            StatusMessage = $"Behavioral Guard inspected {_allProcesses.Count} processes ({flagged} flagged), {ActiveConnections.Count} sockets, and {EventLogAlerts.Count} event log alert(s).";
         }
         finally { IsBusy = false; }
     }
@@ -1086,7 +1089,7 @@ public sealed class MainViewModel : ObservableObject
 
     private void OnCoreThreatDetected(object? sender, ThreatDetection threat)
     {
-        _dispatcher.Invoke(() =>
+        RunOnUiThread(() =>
         {
             SyncCoreEngineState();
             RecalculatePosture();
@@ -1097,13 +1100,31 @@ public sealed class MainViewModel : ObservableObject
 
     private void OnCanaryAlertRaised(object? sender, CanaryAlert alert)
     {
-        _dispatcher.Invoke(() =>
+        RunOnUiThread(() =>
         {
             SyncCanariesFromService();
             RecalculatePosture();
             StatusMessage = $"CRITICAL CANARY TRIP: {alert.Description}";
             CanaryAlertNotification?.Invoke(this, alert);
         });
+    }
+
+    private void RunOnUiThread(Action action)
+    {
+        try
+        {
+            if (_dispatcher.HasShutdownStarted || _dispatcher.HasShutdownFinished)
+                return;
+
+            if (_dispatcher.CheckAccess())
+                action();
+            else
+                _dispatcher.BeginInvoke(action);
+        }
+        catch (Exception ex)
+        {
+            CrashLogger.Log("MainViewModel.RunOnUiThread", ex);
+        }
     }
 
     private void SyncCoreEngineState()

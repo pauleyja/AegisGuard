@@ -44,6 +44,7 @@ public interface IBehavioralGuardService
 {
     Task<IReadOnlyList<ProcessThreatInfo>> ScanRunningProcessesAsync(CancellationToken ct = default);
     Task<IReadOnlyList<ActiveConnectionInfo>> GetActiveConnectionsAsync(CancellationToken ct = default);
+    Task<IReadOnlyList<EventLogAlert>> ScanWindowsEventLogsAsync(CancellationToken ct = default);
     Task<OperationResult> TerminateProcessAsync(int processId, string processName, CancellationToken ct = default);
     Task<OperationResult> CreateRestorePointAsync(string description, CancellationToken ct = default);
     ProcessThreatInfo AnalyzeProcess(ProcessThreatInfo process);
