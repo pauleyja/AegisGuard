@@ -172,7 +172,7 @@
         <Setter Property="CanUserDeleteRows" Value="False"/>
         <Setter Property="IsReadOnly" Value="True"/>
         <Setter Property="SelectionMode" Value="Single"/>
-        <Setter Property="RowHeight" Value="36"/>
+        <Setter Property="MinRowHeight" Value="36"/>
     </Style>
 
     <Style TargetType="DataGridColumnHeader">

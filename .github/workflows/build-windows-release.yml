@@ -71,6 +71,26 @@ jobs:
           New-Item -ItemType Directory -Force -Path release-assets | Out-Null
           Copy-Item publish/win-x64/ReconDefender.exe "release-assets/ReconDefender-$v-win-x64.exe"
 
+      - name: Smoke test ReconDefender.exe startup on Windows
+        shell: pwsh
+        run: |
+          $crashLog = Join-Path $env:LOCALAPPDATA "ReconDefender\crash.log"
+          if (Test-Path $crashLog) { Remove-Item $crashLog -Force }
+          $proc = Start-Process -FilePath (Resolve-Path "publish/win-x64/ReconDefender.exe").Path -PassThru
+          Start-Sleep -Seconds 6
+          if (Test-Path $crashLog) {
+            Write-Host "=== CRASH LOG DETECTED ===" -ForegroundColor Red
+            Get-Content $crashLog
+            if (-not $proc.HasExited) { Stop-Process -Id $proc.Id -Force }
+            exit 1
+          }
+          if ($proc.HasExited) {
+            Write-Host "ReconDefender.exe exited prematurely with exit code $($proc.ExitCode)" -ForegroundColor Red
+            exit 1
+          }
+          Write-Host "Smoke test PASSED: ReconDefender.exe stayed running cleanly for 6s with zero crash log!" -ForegroundColor Green
+          Stop-Process -Id $proc.Id -Force
+
       - name: Install WiX Toolset v5
         shell: pwsh
         run: dotnet tool install --global wix --version 5.0.2

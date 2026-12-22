@@ -195,7 +195,7 @@
                         <Border Grid.Column="0" Style="{StaticResource CardBorder}" Margin="0,0,10,0">
                             <StackPanel>
                                 <TextBlock Text="7-Stage Smart Scan Breakdown" FontSize="15" FontWeight="SemiBold" Margin="0,0,0,10"/>
-                                <DataGrid ItemsSource="{Binding SmartScanStages}" MinHeight="240" MaxHeight="310" RowHeight="Auto">
+                                <DataGrid ItemsSource="{Binding SmartScanStages}" MinHeight="240" MaxHeight="310">
                                     <DataGrid.Columns>
                                         <DataGridTextColumn Header="Module" Binding="{Binding StageName}" Width="195"/>
                                         <DataGridTemplateColumn Header="Status" Width="78">
