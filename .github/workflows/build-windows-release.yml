@@ -90,10 +90,12 @@ jobs:
       - name: Generate SHA-256 Checksums
         shell: pwsh
         run: |
-          Get-ChildItem release-assets -File | ForEach-Object {
-            $hash = (Get-FileHash $_.FullName -Algorithm SHA256).Hash.ToLowerInvariant()
-            "$hash  $($_.Name)"
-          } | Out-File -FilePath release-assets/SHA256SUMS.txt -Encoding utf8
+          $files = Get-ChildItem release-assets -File | Where-Object { $_.Name -ne 'SHA256SUMS.txt' }
+          $lines = foreach ($f in $files) {
+            $hash = (Get-FileHash $f.FullName -Algorithm SHA256).Hash.ToLowerInvariant()
+            "$hash  $($f.Name)"
+          }
+          $lines | Out-File -FilePath release-assets/SHA256SUMS.txt -Encoding utf8
           Get-Content release-assets/SHA256SUMS.txt
 
       - name: Upload EXE & MSI Build Artifacts
