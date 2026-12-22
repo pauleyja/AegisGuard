@@ -37,11 +37,13 @@ if (-not (Get-Command wix -ErrorAction SilentlyContinue)) {
 }
 
 $msiPath = Join-Path $releaseDir "ReconDefender-Setup-$Version-x64.msi"
+$iconPath = Join-Path $repoRoot 'src\AegisGuard.App\Assets\ReconDefender.ico'
 Write-Host "==> Building Windows Installer MSI: $msiPath..." -ForegroundColor Cyan
 wix build (Join-Path $repoRoot 'installer\Package.wxs') `
     -arch x64 `
     -d ProductVersion=$Version `
     -d PublishDir="$publishDir" `
+    -d IconPath="$iconPath" `
     -o "$msiPath"
 
 Write-Host "`nDone! Outputs in: $releaseDir" -ForegroundColor Green

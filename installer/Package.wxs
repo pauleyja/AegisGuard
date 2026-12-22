@@ -8,6 +8,9 @@
     <MajorUpgrade DowngradeErrorMessage="A newer version of [ProductName] is already installed." />
     <MediaTemplate EmbedCab="yes" />
 
+    <Icon Id="ReconDefenderIcon.ico" SourceFile="$(var.IconPath)" />
+    <Property Id="ARPPRODUCTICON" Value="ReconDefenderIcon.ico" />
+
     <Feature Id="MainFeature" Title="ReconDefender Endpoint Security" Level="1">
       <ComponentGroupRef Id="PublishedFiles" />
       <ComponentRef Id="StartMenuShortcut" />
@@ -34,7 +37,8 @@
                   Name="ReconDefender"
                   Description="ReconDefender Autonomous Antivirus, Behavioral EDR &amp; System Tune-Up"
                   Target="[INSTALLFOLDER]ReconDefender.exe"
-                  WorkingDirectory="INSTALLFOLDER" />
+                  WorkingDirectory="INSTALLFOLDER"
+                  Icon="ReconDefenderIcon.ico" />
         <RemoveFolder Id="RemoveApplicationProgramsFolder" Directory="ApplicationProgramsFolder" On="uninstall" />
         <RegistryValue Root="HKCU" Key="Software\ReconDefender" Name="StartMenuShortcut" Type="integer" Value="1" KeyPath="yes" />
       </Component>
@@ -46,7 +50,8 @@
                   Name="ReconDefender"
                   Description="Launch ReconDefender Endpoint Security"
                   Target="[INSTALLFOLDER]ReconDefender.exe"
-                  WorkingDirectory="INSTALLFOLDER" />
+                  WorkingDirectory="INSTALLFOLDER"
+                  Icon="ReconDefenderIcon.ico" />
         <RegistryValue Root="HKCU" Key="Software\ReconDefender" Name="DesktopShortcut" Type="integer" Value="1" KeyPath="yes" />
       </Component>
     </DirectoryRef>

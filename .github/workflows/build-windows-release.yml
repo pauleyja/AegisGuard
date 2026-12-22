@@ -100,11 +100,13 @@ jobs:
         run: |
           $v = "${{ steps.ver.outputs.version }}"
           $publishDir = (Resolve-Path "publish/win-x64").Path
+          $iconPath = (Resolve-Path "src/AegisGuard.App/Assets/ReconDefender.ico").Path
           $msiOut = "release-assets/ReconDefender-Setup-$v-x64.msi"
           wix build installer/Package.wxs `
             -arch x64 `
             -d ProductVersion=$v `
             -d PublishDir="$publishDir" `
+            -d IconPath="$iconPath" `
             -o "$msiOut"
 
       - name: Generate SHA-256 Checksums
