@@ -5,7 +5,7 @@ using AegisGuard.Core.Models;
 namespace AegisGuard.Core.Services;
 
 /// <summary>
-/// Avast-style Software Updater backed by Windows Package Manager (winget).
+/// Automated Software Patch Updater backed by Windows Package Manager (winget).
 /// Scans outdated third-party software and applies silent patches to close vulnerability windows.
 /// </summary>
 public sealed class WingetUpdaterService : ISoftwareUpdaterService

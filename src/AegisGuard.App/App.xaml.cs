@@ -7,6 +7,7 @@ namespace AegisGuard.App;
 
 public partial class App : System.Windows.Application
 {
+    private AegisCoreEngine? _coreEngine;
     private RansomwareCanaryService? _canaryService;
     private TrayManager? _trayManager;
     private MainWindow? _mainWindow;
@@ -18,22 +19,43 @@ public partial class App : System.Windows.Application
 
         var shell = new PowerShellRunner();
         var store = new JsonIncidentStore();
+        _coreEngine = new AegisCoreEngine(store);
+        var behavioralGuard = new BehavioralGuardService(shell, store);
         var analyzer = new FootholdRiskAnalyzer();
         var footholdScanner = new WindowsFootholdScanner(shell, analyzer, store);
         _canaryService = new RansomwareCanaryService(shell, store);
-        var defenderService = new WindowsDefenderService(shell, store);
+        var privacyService = new PrivacyImmunizationService(shell, store);
+        var tuneUpService = new SystemTuneUpService(shell, store);
+        var vaultService = new PasswordVaultService(store);
+        var osShieldService = new WindowsDefenderService(shell, store);
         var dnsService = new WindowsDnsShieldService(shell, store);
         var networkInspector = new WindowsNetworkInspectorService(shell);
         var updaterService = new WingetUpdaterService(shell, store);
         var postureCalculator = new SecurityPostureCalculator();
+
         var smartScanService = new SmartScanService(
-            defenderService, footholdScanner, _canaryService, dnsService, updaterService, store, postureCalculator);
+            _coreEngine,
+            behavioralGuard,
+            footholdScanner,
+            _canaryService,
+            privacyService,
+            dnsService,
+            updaterService,
+            tuneUpService,
+            osShieldService,
+            store,
+            postureCalculator);
 
         var viewModel = new MainViewModel(
             shell,
-            defenderService,
+            _coreEngine,
+            behavioralGuard,
             footholdScanner,
             _canaryService,
+            privacyService,
+            tuneUpService,
+            vaultService,
+            osShieldService,
             dnsService,
             networkInspector,
             updaterService,
@@ -46,8 +68,8 @@ public partial class App : System.Windows.Application
         _mainWindow = new MainWindow(viewModel, () => _isExplicitExit, () =>
         {
             _trayManager.ShowNotification(
-                "AegisGuard Is Still Protecting This PC",
-                "Minimized to the system tray. Real-time Ransomware Canary monitoring remains active.");
+                "ReconDefender Is Still Protecting This PC",
+                "Minimized to the system tray. Real-time File Shield and Ransomware Canaries remain active.");
         });
 
         viewModel.PostureChanged += (_, posture) =>
@@ -59,17 +81,23 @@ public partial class App : System.Windows.Application
                 alert.Description,
                 System.Windows.Forms.ToolTipIcon.Error);
 
+        viewModel.CoreThreatNotification += (_, threat) =>
+            _trayManager.ShowNotification(
+                $"ReconCore Blocked Threat: {threat.ThreatName}",
+                $"{threat.FileName} — {(threat.IsQuarantined ? "Automatically quarantined." : "Action required.")}",
+                System.Windows.Forms.ToolTipIcon.Warning);
+
         _trayManager.OpenRequested += (_, _) => ShowMainWindow();
         _trayManager.SmartScanRequested += (_, _) =>
         {
             ShowMainWindow();
             viewModel.RunSmartScanCommand.Execute(null);
         };
-        _trayManager.FootholdsRequested += (_, _) =>
+        _trayManager.CoreScanRequested += (_, _) =>
         {
             ShowMainWindow();
             viewModel.SelectedTabIndex = 1;
-            viewModel.ScanFootholdsCommand.Execute(null);
+            viewModel.RunCoreQuickScanCommand.Execute(null);
         };
         _trayManager.ExitRequested += (_, _) => ExitApplication();
 
@@ -95,6 +123,7 @@ public partial class App : System.Windows.Application
     {
         _isExplicitExit = true;
         _trayManager?.Dispose();
+        _coreEngine?.Dispose();
         _canaryService?.Dispose();
         _mainWindow?.Close();
         Shutdown();
@@ -103,6 +132,7 @@ public partial class App : System.Windows.Application
     protected override void OnExit(ExitEventArgs e)
     {
         _trayManager?.Dispose();
+        _coreEngine?.Dispose();
         _canaryService?.Dispose();
         base.OnExit(e);
     }

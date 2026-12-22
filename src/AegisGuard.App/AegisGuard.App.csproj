@@ -11,11 +11,11 @@
     <EnableWindowsTargeting>true</EnableWindowsTargeting>
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <RootNamespace>AegisGuard.App</RootNamespace>
-    <AssemblyName>AegisGuard</AssemblyName>
-    <Version>1.0.0</Version>
-    <Product>AegisGuard Endpoint Security</Product>
-    <Company>AegisGuard Security</Company>
-    <Description>Unified Consumer AV &amp; Huntress-Style Endpoint Defense for Windows</Description>
+    <AssemblyName>ReconDefender</AssemblyName>
+    <Version>2.0.0</Version>
+    <Product>ReconDefender Endpoint Security</Product>
+    <Company>ReconDefender Security</Company>
+    <Description>Autonomous Antivirus, Behavioral EDR, Privacy Shield &amp; System Tune-Up for Windows</Description>
   </PropertyGroup>
 
   <ItemGroup>

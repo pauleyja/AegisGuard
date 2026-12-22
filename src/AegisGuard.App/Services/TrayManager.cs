@@ -6,8 +6,8 @@ using AegisGuard.Core.Models;
 namespace AegisGuard.App.Services;
 
 /// <summary>
-/// Native Windows System Tray security agent with dynamic color-coded shield icon,
-/// toast/balloon notifications for Ransomware Canary trips, and quick-action menu.
+/// Native Windows System Tray security agent for ReconDefender with dynamic color-coded shield icon,
+/// real-time threat/canary balloon notifications, and quick-action context menu.
 /// </summary>
 public sealed class TrayManager : IDisposable
 {
@@ -16,7 +16,7 @@ public sealed class TrayManager : IDisposable
 
     public event EventHandler? OpenRequested;
     public event EventHandler? SmartScanRequested;
-    public event EventHandler? FootholdsRequested;
+    public event EventHandler? CoreScanRequested;
     public event EventHandler? ExitRequested;
 
     public TrayManager()
@@ -25,16 +25,16 @@ public sealed class TrayManager : IDisposable
         _notifyIcon = new NotifyIcon
         {
             Icon = _currentIcon,
-            Text = "AegisGuard — Endpoint Security Active",
+            Text = "ReconDefender — Autonomous Protection Active",
             Visible = true
         };
 
         var menu = new ContextMenuStrip();
-        menu.Items.Add("Open AegisGuard Dashboard", null, (_, _) => OpenRequested?.Invoke(this, EventArgs.Empty));
-        menu.Items.Add("Run Smart Scan", null, (_, _) => SmartScanRequested?.Invoke(this, EventArgs.Empty));
-        menu.Items.Add("Hunt Persistent Footholds", null, (_, _) => FootholdsRequested?.Invoke(this, EventArgs.Empty));
+        menu.Items.Add("Open ReconDefender Dashboard", null, (_, _) => OpenRequested?.Invoke(this, EventArgs.Empty));
+        menu.Items.Add("Run 7-Stage Smart Scan", null, (_, _) => SmartScanRequested?.Invoke(this, EventArgs.Empty));
+        menu.Items.Add("Run ReconCore Quick Scan", null, (_, _) => CoreScanRequested?.Invoke(this, EventArgs.Empty));
         menu.Items.Add(new ToolStripSeparator());
-        menu.Items.Add("Exit AegisGuard", null, (_, _) => ExitRequested?.Invoke(this, EventArgs.Empty));
+        menu.Items.Add("Exit ReconDefender", null, (_, _) => ExitRequested?.Invoke(this, EventArgs.Empty));
 
         _notifyIcon.ContextMenuStrip = menu;
         _notifyIcon.DoubleClick += (_, _) => OpenRequested?.Invoke(this, EventArgs.Empty);
@@ -53,7 +53,7 @@ public sealed class TrayManager : IDisposable
             ProtectionState.AttentionNeeded => "Attention Needed",
             _ => "CRITICAL ALERT"
         };
-        _notifyIcon.Text = $"AegisGuard ({score}/100) — {stateLabel}";
+        _notifyIcon.Text = $"ReconDefender ({score}/100) — {stateLabel}";
     }
 
     public void ShowNotification(string title, string message, ToolTipIcon icon = ToolTipIcon.Info)
@@ -93,7 +93,6 @@ public sealed class TrayManager : IDisposable
         g.FillPolygon(brush, shieldPoints);
         g.DrawPolygon(borderPen, shieldPoints);
 
-        // Draw white checkmark or exclamation inside shield
         using var symbolPen = new Pen(Color.White, 2.5f) { StartCap = LineCap.Round, EndCap = LineCap.Round };
         if (state == ProtectionState.Protected)
         {

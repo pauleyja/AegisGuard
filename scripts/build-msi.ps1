@@ -1,11 +1,11 @@
 <#
 .SYNOPSIS
-    Builds both the standalone AegisGuard.exe and the WiX v5 Windows Installer (.msi) locally on Windows.
+    Builds both the standalone ReconDefender.exe and the WiX v5 Windows Installer (.msi) locally on Windows.
 .EXAMPLE
-    .\scripts\build-msi.ps1 -Version 1.0.0
+    .\scripts\build-msi.ps1 -Version 2.0.0
 #>
 param(
-    [string]$Version = '1.0.0'
+    [string]$Version = '2.0.0'
 )
 
 $ErrorActionPreference = 'Stop'
@@ -16,7 +16,7 @@ $releaseDir = Join-Path $repoRoot 'dist\release'
 
 New-Item -ItemType Directory -Force -Path $releaseDir | Out-Null
 
-Write-Host "==> Publishing self-contained single-file AegisGuard.exe (v$Version)..." -ForegroundColor Cyan
+Write-Host "==> Publishing self-contained single-file ReconDefender.exe (v$Version)..." -ForegroundColor Cyan
 dotnet publish $appProj `
     -c Release `
     -r win-x64 `
@@ -29,14 +29,14 @@ dotnet publish $appProj `
     -o $publishDir `
     --nologo
 
-Copy-Item (Join-Path $publishDir 'AegisGuard.exe') (Join-Path $releaseDir "AegisGuard-$Version-win-x64.exe") -Force
+Copy-Item (Join-Path $publishDir 'ReconDefender.exe') (Join-Path $releaseDir "ReconDefender-$Version-win-x64.exe") -Force
 
 if (-not (Get-Command wix -ErrorAction SilentlyContinue)) {
     Write-Host "==> Installing WiX Toolset v5..." -ForegroundColor Cyan
     dotnet tool install --global wix --version 5.0.2
 }
 
-$msiPath = Join-Path $releaseDir "AegisGuard-Setup-$Version-x64.msi"
+$msiPath = Join-Path $releaseDir "ReconDefender-Setup-$Version-x64.msi"
 Write-Host "==> Building Windows Installer MSI: $msiPath..." -ForegroundColor Cyan
 wix build (Join-Path $repoRoot 'installer\Package.wxs') `
     -arch x64 `

@@ -7,7 +7,7 @@ using AegisGuard.Core.Models;
 namespace AegisGuard.Core.Services;
 
 /// <summary>
-/// Huntress-inspired persistent foothold risk scoring engine.
+/// Persistent foothold risk scoring engine.
 /// Evaluates persistence items (Registry Run, Scheduled Tasks, Services, WMI, Startup, Winlogon)
 /// for LOLBins, obfuscation, suspicious staging paths, double extensions, unsigned binaries, and baseline drift.
 /// </summary>
@@ -66,7 +66,7 @@ public sealed partial class FootholdRiskAnalyzer : IFootholdAnalyzer
         var pathLower = (item.FilePath ?? string.Empty).ToLowerInvariant();
         var combinedLower = $"{cmdLower} {pathLower}";
 
-        // 1. WMI permanent event subscriptions are a classic Huntress foothold indicator on consumer machines.
+        // 1. WMI permanent event subscriptions are a high-risk persistence indicator on consumer machines.
         if (item.Category == FootholdCategory.WmiSubscription)
         {
             score += 65;
@@ -158,7 +158,7 @@ public sealed partial class FootholdRiskAnalyzer : IFootholdAnalyzer
             score = 0;
         }
 
-        // 10. Baseline drift detection (Huntress-style new foothold alert).
+        // 10. Baseline drift detection (new foothold alert).
         if (baselineIds is { Count: > 0 } && !baselineIds.Contains(item.Id))
         {
             item.IsNewSinceBaseline = true;

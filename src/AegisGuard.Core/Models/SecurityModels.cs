@@ -34,6 +34,165 @@ public enum CanaryStatus
     Missing
 }
 
+// --- AegisCore Autonomous Antivirus & Quarantine Models ---
+
+public sealed class ThreatDetection
+{
+    public string Id { get; set; } = Guid.NewGuid().ToString("N")[..10];
+    public DateTime DetectedUtc { get; set; } = DateTime.UtcNow;
+    public string FilePath { get; set; } = string.Empty;
+    public string FileName => Path.GetFileName(FilePath);
+    public string ThreatName { get; set; } = string.Empty;
+    public string DetectionEngine { get; set; } = "AegisCore Heuristics";
+    public RiskLevel Severity { get; set; } = RiskLevel.High;
+    public string Sha256 { get; set; } = string.Empty;
+    public double Entropy { get; set; }
+    public string Details { get; set; } = string.Empty;
+    public bool IsQuarantined { get; set; }
+}
+
+public sealed class QuarantineEntry
+{
+    public string Id { get; set; } = Guid.NewGuid().ToString("N")[..10];
+    public DateTime QuarantinedUtc { get; set; } = DateTime.UtcNow;
+    public string OriginalPath { get; set; } = string.Empty;
+    public string FileName { get; set; } = string.Empty;
+    public string VaultFilePath { get; set; } = string.Empty;
+    public string ThreatName { get; set; } = string.Empty;
+    public string Sha256 { get; set; } = string.Empty;
+    public long OriginalSizeBytes { get; set; }
+}
+
+public sealed class FileScanProgress
+{
+    public int FilesScanned { get; set; }
+    public int ThreatsFound { get; set; }
+    public string CurrentFile { get; set; } = string.Empty;
+}
+
+public sealed class FileScanResult
+{
+    public DateTime StartedUtc { get; set; } = DateTime.UtcNow;
+    public DateTime CompletedUtc { get; set; } = DateTime.UtcNow;
+    public int FilesScanned { get; set; }
+    public List<ThreatDetection> Threats { get; set; } = new();
+    public string Summary { get; set; } = string.Empty;
+}
+
+// --- Behavioral Process Guard & Active Network Connections ---
+
+public sealed class ProcessThreatInfo
+{
+    public int ProcessId { get; set; }
+    public string ProcessName { get; set; } = string.Empty;
+    public string ExecutablePath { get; set; } = string.Empty;
+    public string CommandLine { get; set; } = string.Empty;
+    public string UserName { get; set; } = string.Empty;
+    public double MemoryMb { get; set; }
+    public RiskLevel RiskLevel { get; set; } = RiskLevel.Clean;
+    public int RiskScore { get; set; }
+    public List<string> RiskReasons { get; set; } = new();
+
+    public string RiskReasonsSummary => RiskReasons.Count == 0
+        ? "Normal process behavior"
+        : string.Join("; ", RiskReasons);
+}
+
+public sealed class ActiveConnectionInfo
+{
+    public string Protocol { get; set; } = "TCP";
+    public string LocalAddress { get; set; } = string.Empty;
+    public int LocalPort { get; set; }
+    public string RemoteAddress { get; set; } = string.Empty;
+    public int RemotePort { get; set; }
+    public string State { get; set; } = string.Empty;
+    public int ProcessId { get; set; }
+    public string ProcessName { get; set; } = "Unknown";
+    public RiskLevel RiskLevel { get; set; } = RiskLevel.Clean;
+    public string RiskNote { get; set; } = "Standard traffic";
+}
+
+// --- Privacy Immunization & Adware Defense ---
+
+public sealed class ImmunizationStatus
+{
+    public bool HostsImmunized { get; set; }
+    public int BlockedDomainCount { get; set; }
+    public bool TelemetryReduced { get; set; }
+    public bool AdvertisingIdDisabled { get; set; }
+    public string HostsFilePath { get; set; } = string.Empty;
+    public string Summary { get; set; } = string.Empty;
+}
+
+// --- System Tune-Up, Junk Cleaner, Startup Manager & Disk Overview ---
+
+public sealed class CleanupCategory
+{
+    public string Id { get; set; } = string.Empty;
+    public string Name { get; set; } = string.Empty;
+    public string Description { get; set; } = string.Empty;
+    public int FileCount { get; set; }
+    public long SizeBytes { get; set; }
+    public bool IsSelected { get; set; } = true;
+    public List<string> TargetPaths { get; set; } = new();
+
+    public string SizeDisplay => FormatBytes(SizeBytes);
+
+    public static string FormatBytes(long bytes)
+    {
+        string[] units = ["B", "KB", "MB", "GB", "TB"];
+        double val = bytes;
+        var idx = 0;
+        while (val >= 1024 && idx < units.Length - 1)
+        {
+            val /= 1024;
+            idx++;
+        }
+        return $"{val:0.##} {units[idx]}";
+    }
+}
+
+public sealed class CleanupResult
+{
+    public int FilesDeleted { get; set; }
+    public long BytesFreed { get; set; }
+    public int SkippedLockedFiles { get; set; }
+    public string Summary { get; set; } = string.Empty;
+}
+
+public sealed class StartupAppItem
+{
+    public string Name { get; set; } = string.Empty;
+    public string Command { get; set; } = string.Empty;
+    public string Location { get; set; } = string.Empty;
+    public string Impact { get; set; } = "Medium";
+    public bool IsEnabled { get; set; } = true;
+}
+
+public sealed class DriveHealthInfo
+{
+    public string DriveName { get; set; } = string.Empty;
+    public string Label { get; set; } = string.Empty;
+    public long TotalBytes { get; set; }
+    public long FreeBytes { get; set; }
+    public double UsedPercent => TotalBytes > 0 ? Math.Round((double)(TotalBytes - FreeBytes) / TotalBytes * 100, 1) : 0;
+    public string FreeDisplay => $"{CleanupCategory.FormatBytes(FreeBytes)} free of {CleanupCategory.FormatBytes(TotalBytes)}";
+}
+
+// --- Local Encrypted Password Vault ---
+
+public sealed class VaultCredential
+{
+    public string Id { get; set; } = Guid.NewGuid().ToString("N")[..10];
+    public string SiteName { get; set; } = string.Empty;
+    public string Username { get; set; } = string.Empty;
+    public string Password { get; set; } = string.Empty;
+    public string Notes { get; set; } = string.Empty;
+    public DateTime UpdatedUtc { get; set; } = DateTime.UtcNow;
+}
+
+// --- Persistence Hunter & Ransomware Canaries ---
+
 public sealed class FootholdItem
 {
     public string Id { get; set; } = string.Empty;
@@ -97,6 +256,8 @@ public sealed class CanaryAlert
         : string.Join(", ", SuspectedProcesses);
 }
 
+// --- OS Shield Sync (Optional Secondary Layer) ---
+
 public sealed class DefenderStatus
 {
     public bool IsAvailable { get; set; }
@@ -142,6 +303,8 @@ public enum HardeningSetting
     CloudProtection,
     WindowsFirewallAllProfiles
 }
+
+// --- Web Shield, Network Inspector, Software Updater, Smart Scan, Incidents ---
 
 public sealed class DnsProviderProfile
 {
@@ -235,9 +398,13 @@ public sealed class SmartScanResult
     public List<SmartScanStageResult> Stages { get; set; } = new();
     public int TotalIssues => Stages.Sum(s => s.IssuesFound);
     public DefenderStatus? DefenderStatus { get; set; }
+    public List<ThreatDetection> CoreThreats { get; set; } = new();
     public List<FootholdItem> Footholds { get; set; } = new();
+    public List<ProcessThreatInfo> SuspiciousProcesses { get; set; } = new();
+    public ImmunizationStatus? ImmunizationStatus { get; set; }
     public DnsShieldStatus? DnsStatus { get; set; }
     public List<OutdatedApp> OutdatedApps { get; set; } = new();
+    public long ReclaimableJunkBytes { get; set; }
 }
 
 public sealed class IncidentEvent
@@ -255,14 +422,17 @@ public sealed class SecurityPosture
 {
     public int Score { get; set; } = 100;
     public ProtectionState State { get; set; } = ProtectionState.Protected;
-    public string Headline { get; set; } = "You're Protected";
-    public string Subheadline { get; set; } = "All core endpoint shields are active.";
-    public bool DefenderHealthy { get; set; }
+    public string Headline { get; set; } = "This Computer Is Protected";
+    public string Subheadline { get; set; } = "AegisCore Autonomous Shield and behavioral defenses are active.";
+    public bool CoreShieldActive { get; set; }
     public bool FirewallHealthy { get; set; }
     public bool FootholdsHealthy { get; set; }
     public bool CanariesArmed { get; set; }
     public bool WebShieldActive { get; set; }
+    public bool PrivacyImmunized { get; set; }
+    public int ActiveCoreThreats { get; set; }
     public int SuspiciousFootholdCount { get; set; }
+    public int SuspiciousProcessCount { get; set; }
     public int ActiveCanaryAlerts { get; set; }
     public int OutdatedAppCount { get; set; }
     public List<string> Recommendations { get; set; } = new();

@@ -8,7 +8,7 @@ using AegisGuard.Core.Models;
 namespace AegisGuard.Core.Services;
 
 /// <summary>
-/// Avast-style Wi-Fi / Home Network Inspector.
+/// Wi-Fi &amp; Home Network Inspector.
 /// Enumerates local network devices from the ARP table and audits the router/gateway
 /// for commonly exploited open ports (Telnet, SMB, RDP, FTP, UPnP, HTTP Admin).
 /// </summary>

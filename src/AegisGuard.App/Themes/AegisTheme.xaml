@@ -10,7 +10,7 @@
     <conv:BoolToVisibilityConverter x:Key="BoolVisConverter"/>
     <conv:TabIndexToVisibilityConverter x:Key="TabVisConverter"/>
 
-    <!-- Color Palette (Huntress Slate + Emerald / Avast Protection Accents) -->
+    <!-- Color Palette (AegisGuard Midnight Slate & Emerald Accents) -->
     <SolidColorBrush x:Key="BgDeep" Color="#090E1A"/>
     <SolidColorBrush x:Key="BgSidebar" Color="#0F172A"/>
     <SolidColorBrush x:Key="BgCard" Color="#141F33"/>

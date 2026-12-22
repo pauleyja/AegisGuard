@@ -6,11 +6,15 @@ namespace AegisGuard.Core.Services;
 public sealed class SecurityPostureCalculator : ISecurityPostureCalculator
 {
     public SecurityPosture Calculate(
-        DefenderStatus? defender,
+        bool coreShieldActive,
+        int activeCoreThreats,
+        DefenderStatus? osShield,
         IReadOnlyList<FootholdItem> footholds,
+        IReadOnlyList<ProcessThreatInfo> processes,
         IReadOnlyList<CanaryFile> canaries,
         IReadOnlyList<CanaryAlert> alerts,
         bool canaryMonitoringActive,
+        ImmunizationStatus? immunization,
         DnsShieldStatus? dnsStatus,
         IReadOnlyList<OutdatedApp> outdatedApps)
     {
@@ -24,72 +28,76 @@ public sealed class SecurityPostureCalculator : ISecurityPostureCalculator
         var mediumFootholds = footholds.Count(f => !f.IsRemediated && f.RiskLevel == RiskLevel.Medium);
         var suspiciousFootholds = criticalFootholds + highFootholds + mediumFootholds;
 
-        var defenderHealthy = defender is { IsAvailable: true, RealTimeProtectionEnabled: true, AntivirusEnabled: true };
-        var firewallHealthy = defender is { AllFirewallsEnabled: true };
+        var criticalProcesses = processes.Count(p => p.RiskLevel == RiskLevel.Critical);
+        var highProcesses = processes.Count(p => p.RiskLevel == RiskLevel.High);
+        var suspiciousProcesses = processes.Count(p => p.RiskLevel >= RiskLevel.Medium);
+
+        var firewallHealthy = osShield is null || !osShield.IsAvailable || osShield.AllFirewallsEnabled;
         var canariesArmed = canaryMonitoringActive && canaries.Count > 0 && compromisedCanaries == 0;
         var webShieldActive = dnsStatus is { IsProtected: true };
+        var privacyImmunized = immunization is { HostsImmunized: true };
 
-        // Critical penalties
         if (unackCanaryAlerts > 0 || compromisedCanaries > 0)
         {
             score -= 55;
-            recommendations.Add("CRITICAL: Ransomware canary was tripped! Inspect active alerts and consider Host Network Isolation immediately.");
+            recommendations.Add("CRITICAL: Ransomware canary was tripped! Inspect active alerts and engage Host Isolation immediately.");
         }
 
-        if (defender is not null && defender.IsAvailable && !defender.RealTimeProtectionEnabled)
+        if (activeCoreThreats > 0)
         {
-            score -= 35;
-            recommendations.Add("Turn on Microsoft Defender Real-Time Protection immediately.");
+            score -= Math.Min(40, activeCoreThreats * 25);
+            recommendations.Add($"Quarantine {activeCoreThreats} active file threat(s) detected by AegisCore Engine.");
         }
-        else if (defender is { IsAvailable: true })
+
+        if (!coreShieldActive)
         {
-            if (!defender.AllFirewallsEnabled)
-            {
-                score -= 12;
-                recommendations.Add("Enable all Windows Firewall profiles (Domain, Private, Public).");
-            }
-            if (!defender.PuaProtectionEnabled)
-            {
-                score -= 6;
-                recommendations.Add("Enable Potentially Unwanted App (PUA) blocking in Managed Defender.");
-            }
-            if (!defender.ControlledFolderAccessEnabled)
-            {
-                score -= 6;
-                recommendations.Add("Enable Controlled Folder Access to harden against ransomware.");
-            }
-            if (defender.ActiveThreatCount > 0)
-            {
-                score -= 25;
-                recommendations.Add($"Remediate {defender.ActiveThreatCount} active Microsoft Defender threat(s).");
-            }
+            score -= 20;
+            recommendations.Add("Turn on AegisCore Real-Time File Shield to monitor downloads and temp folders continuously.");
+        }
+
+        if (criticalProcesses > 0 || highProcesses > 0)
+        {
+            score -= Math.Min(30, criticalProcesses * 20 + highProcesses * 10);
+            recommendations.Add($"Inspect and contain {criticalProcesses + highProcesses} suspicious running process(es) in Behavioral Guard.");
         }
 
         if (criticalFootholds > 0)
         {
-            score -= Math.Min(35, criticalFootholds * 20);
-            recommendations.Add($"Investigate and quarantine {criticalFootholds} critical persistent foothold(s).");
+            score -= Math.Min(30, criticalFootholds * 18);
+            recommendations.Add($"Investigate and quarantine {criticalFootholds} critical persistence foothold(s).");
         }
         if (highFootholds > 0)
         {
-            score -= Math.Min(20, highFootholds * 10);
-            recommendations.Add($"Review {highFootholds} high-risk persistent foothold(s).");
+            score -= Math.Min(18, highFootholds * 9);
+            recommendations.Add($"Review {highFootholds} high-risk persistence foothold(s) in Persistence Hunter.");
         }
         if (mediumFootholds > 0)
         {
-            score -= Math.Min(10, mediumFootholds * 4);
+            score -= Math.Min(8, mediumFootholds * 3);
         }
 
         if (!canariesArmed && compromisedCanaries == 0)
         {
+            score -= 8;
+            recommendations.Add("Deploy and arm Ransomware Canary traps in user directories.");
+        }
+
+        if (osShield is { IsAvailable: true } && !osShield.AllFirewallsEnabled)
+        {
             score -= 10;
-            recommendations.Add("Deploy and arm Ransomware Canary traps in user folders.");
+            recommendations.Add("Enable all Windows Firewall profiles (Domain, Private, Public).");
+        }
+
+        if (immunization is not null && !immunization.HostsImmunized)
+        {
+            score -= 6;
+            recommendations.Add("Apply Hosts Immunization in Privacy Shield to block adware, trackers & cryptominers.");
         }
 
         if (dnsStatus is not null && !dnsStatus.IsProtected)
         {
-            score -= 8;
-            recommendations.Add("Activate Cloudflare Malware Shield (1.1.1.2) or Quad9 (9.9.9.9) for DNS phishing protection.");
+            score -= 6;
+            recommendations.Add("Activate Malware-Blocking DNS (1.1.1.2 or 9.9.9.9) in Web & Wi-Fi Shield.");
         }
 
         if (outdatedApps.Count > 0)
@@ -100,9 +108,9 @@ public sealed class SecurityPostureCalculator : ISecurityPostureCalculator
 
         score = Math.Clamp(score, 0, 100);
 
-        var state = (unackCanaryAlerts > 0 || compromisedCanaries > 0 || criticalFootholds > 0 || score < 55)
+        var state = (unackCanaryAlerts > 0 || compromisedCanaries > 0 || activeCoreThreats > 0 || criticalFootholds > 0 || criticalProcesses > 0 || score < 55)
             ? ProtectionState.Critical
-            : (score < 85 || highFootholds > 0 || !defenderHealthy)
+            : (score < 85 || highFootholds > 0 || !coreShieldActive)
                 ? ProtectionState.AttentionNeeded
                 : ProtectionState.Protected;
 
@@ -110,13 +118,13 @@ public sealed class SecurityPostureCalculator : ISecurityPostureCalculator
         {
             ProtectionState.Critical => (
                 "Immediate Action Required",
-                recommendations.FirstOrDefault() ?? "Critical security alert detected on this endpoint."),
+                recommendations.FirstOrDefault() ?? "Critical threat detected by AegisGuard engines."),
             ProtectionState.AttentionNeeded => (
                 "Protection Needs Attention",
-                recommendations.FirstOrDefault() ?? "Harden recommended shields to reach full endpoint protection."),
+                recommendations.FirstOrDefault() ?? "Review recommended hardening actions below to reach 100% protection."),
             _ => (
                 "This Computer Is Protected",
-                "Managed Defender, Persistent Foothold monitoring, and Ransomware Canaries are standing guard.")
+                "AegisCore Real-Time Shield, Behavioral Guard, Persistence Hunter, and Ransomware Canaries are standing guard.")
         };
 
         return new SecurityPosture
@@ -125,12 +133,15 @@ public sealed class SecurityPostureCalculator : ISecurityPostureCalculator
             State = state,
             Headline = headline,
             Subheadline = subheadline,
-            DefenderHealthy = defenderHealthy,
+            CoreShieldActive = coreShieldActive,
             FirewallHealthy = firewallHealthy,
             FootholdsHealthy = criticalFootholds == 0 && highFootholds == 0,
             CanariesArmed = canariesArmed,
             WebShieldActive = webShieldActive,
+            PrivacyImmunized = privacyImmunized,
+            ActiveCoreThreats = activeCoreThreats,
             SuspiciousFootholdCount = suspiciousFootholds,
+            SuspiciousProcessCount = suspiciousProcesses,
             ActiveCanaryAlerts = unackCanaryAlerts,
             OutdatedAppCount = outdatedApps.Count,
             Recommendations = recommendations,

@@ -1,101 +1,23 @@
-# AegisGuard — Unified Consumer AV & Huntress-Style Endpoint Defense for Windows
+# ReconDefender — Autonomous Antivirus, Behavioral EDR, Privacy Shield & System Tune-Up
 
-**AegisGuard** is a native **C# / .NET 8 WPF** Windows desktop security suite and system tray agent that unifies an **Avast-style consumer protection dashboard** with **Huntress-style EDR threat hunting and defense**—with zero ads, zero upsells, and zero cloud telemetry.
+**ReconDefender** is a native **C# / .NET 8 WPF** Windows desktop security suite and system tray agent built with **zero ads**, **zero upsells**, and **zero cloud telemetry**.
 
----
+## Core Protection & Performance Modules
 
-## Security Modules Included
+1. **Protection Hub & 7-Stage Smart Scan** — Live 0–100 Endpoint Security Score, unified scan across every defense & optimization pillar, and prioritized hardening recommendations.
+2. **ReconCore Autonomous Antivirus & AES-256 Quarantine Vault** — Independent local malware scanner featuring SHA-256 signature matching, script/ransomware heuristics, PE header masquerade detection, Shannon entropy analysis, a real-time `FileSystemWatcher` file guard, safe EICAR verification test, and an AES-256-GCM encrypted Quarantine Vault with Restore & Permanent Delete.
+3. **Behavioral Process Guard & System Rollback** — Inspects running process command lines for shadow-copy wiping, system binary masquerading, and script abuse; audits active TCP connections; offers one-click process containment and Windows System Rollback Checkpoint creation.
+4. **Persistence Hunter** — Audits Registry Run/RunOnce keys, Scheduled Tasks, Auto-start Services, WMI Subscriptions, Startup Folders, and Winlogon keys with Authenticode signature checks, Trusted Baseline drift detection, and one-click quarantine.
+5. **Ransomware Canary Traps & Host Isolation** — Places hidden SHA-256 verified decoy files in user folders watched in real time, fires instant critical tray alarms on unauthorized edits/renames/deletions, and includes Emergency Host Network Isolation.
+6. **Privacy & System Hosts Immunization** — Reversible OS hosts file immunization blocking 45+ tracking, malvertising, adware, and cryptomining domains, plus OS privacy hardening (Advertising ID & diagnostic ad prompt suppression).
+7. **System Tune-Up, Startup Optimizer & 3-Pass File Shredder** — Disk usage health bars, 1-click Temp & Browser Cache cleaner, reversible Startup Speed Manager, and a 3-pass cryptographic file shredder.
+8. **Web DNS Shield, Wi-Fi Inspector, Offline Password Vault & Patch Updater** — Malware-blocking DNS with DoH auto-upgrade (`1.1.1.2` / `9.9.9.9` / `1.1.1.3`), LAN & Router port exposure audit, offline AES-256-GCM + PBKDF2-SHA256 Password Vault & generator, silent `winget` software patcher, and standalone HTML/JSON security report export.
 
-### 1. Status Hub & Avast-Style Smart Scan
-- Live **0–100 Endpoint Security Score** and color-coded protection status (`Protected`, `Attention Needed`, `Critical`).
-- One-click **5-Stage Smart Scan** auditing Managed Defender & Firewall, Persistent Footholds, Ransomware Canaries, DNS Web Shield, and outdated software (`winget`).
-- Actionable priority recommendations and one-click baseline hardening.
+## Building & Downloading
+- **Prebuilt Windows Releases:** Download `ReconDefender-Setup-<ver>-x64.msi` or standalone `ReconDefender-<ver>-win-x64.exe` from the repository **Releases** page.
+- **Build locally on Windows:**
+  ```powershell
+  .\scripts\build-msi.ps1 -Version 2.0.0
+  ```
 
-### 2. Persistent Footholds Hunter (Huntress EDR)
-- Enumerates Windows persistence mechanisms:
-  - **Registry Run & RunOnce** (`HKCU`, `HKLM`, `WOW6432Node`)
-  - **Scheduled Tasks** (active non-core tasks)
-  - **Auto-start Windows Services**
-  - **WMI Permanent Event Subscriptions** (`root\subscription:CommandLineEventConsumer`)
-  - **Startup Folders** (User & All Users)
-  - **Winlogon** (`Shell` & `Userinit` hijack inspection)
-- Verifies Authenticode digital signatures & SHA-256 hashes and scores risk using Huntress-inspired heuristics:
-  - Encoded / hidden / download-cradle PowerShell (`-enc`, `-w hidden`, `IEX`, `DownloadString`)
-  - High-risk Living-off-the-Land binaries (`mshta`, `rundll32`, `regsvr32`, `certutil`, `bitsadmin`, `wscript`)
-  - Execution from user-writable staging directories (`%TEMP%`, `\Users\Public\`, `\ProgramData\`, `\Downloads\`)
-  - Double-extension masquerading (e.g., `.pdf.exe`)
-  - **Trusted Baseline Snapshots** so newly added persistence items are flagged as `NEW`
-- **One-Click Quarantine / Remediation**: Saves a full JSON backup to `%LocalAppData%\AegisGuard\Quarantine\` before disabling/removing the foothold.
-
-### 3. Ransomware Canary Traps (Huntress Defense)
-- Deploys hidden decoy files into `Documents`, `Desktop`, `Pictures`, and `Downloads` with recorded SHA-256 hashes.
-- Watches every canary directory in real time via `FileSystemWatcher` (`Changed`, `Deleted`, `Renamed`).
-- Any unauthorized encryption, modification, rename, or deletion triggers:
-  - An immediate **Critical Alert** + Windows System Tray balloon alarm
-  - A snapshot of recently launched non-system processes
-- Includes **Simulate Trip (Test)** for safe end-to-end alert testing and an **Emergency Host Network Isolation** toggle (switches Windows Firewall default outbound action to `Block` / restores `Allow`).
-
-### 4. Managed Microsoft Defender & Hardening Center
-- Live Microsoft Defender & Windows Firewall telemetry (Real-Time Protection, signature version, Tamper Protection, Firewall profiles, recent threat detections).
-- Triggers **Quick Scan**, **Full Scan**, and **Threat Definition Updates**.
-- One-click **Apply Huntress Baseline Hardening** & individual toggles for:
-  - Potentially Unwanted App (**PUA**) Blocking
-  - **Controlled Folder Access** (ransomware folder shield)
-  - Exploit Guard **Network Protection**
-  - Cloud-Delivered **MAPS** Threat Intelligence
-  - All Windows Firewall Profiles (Domain, Private, Public)
-
-### 5. Web, Phishing & Wi-Fi Shield (Avast Utilities)
-- **DNS Web & Phishing Shield**: One-click activation of threat-blocking DNS with Windows 11 DNS-over-HTTPS (DoH) auto-upgrade:
-  - **Cloudflare Malware Shield** (`1.1.1.2` / `1.0.0.2`)
-  - **Quad9 Threat Blocking** (`9.9.9.9` / `149.112.112.112`)
-  - **Cloudflare Family Shield** (`1.1.1.3` / `1.0.0.3`)
-  - **ISP / Router Automatic (DHCP)** revert option
-- **Wi-Fi / Home Network Inspector**: Discovers connected LAN devices via ARP + reverse DNS and audits your gateway/router for risky open ports (`23 Telnet`, `445 SMB`, `3389 RDP`, `21 FTP`, `1900 UPnP`, `80/8080 HTTP`, `22 SSH`).
-
-### 6. Software Patch Updater & Incident Reports
-- **Winget Software Updater**: Detects outdated apps (`winget upgrade`) and applies silent single-app or bulk patches.
-- **Endpoint Incident Timeline**: Persisted locally in `%LocalAppData%\AegisGuard\incidents.json`.
-- **One-Click Report Export**: Generates standalone **HTML Security Reports** and **JSON Incident Bundles**.
-- **System Tray Agent**: Minimizes cleanly to the Windows notification area with a live green/amber/red shield icon and quick-action menu.
-
----
-
-## Project Structure
-
-```text
-AegisGuard/
-├── AegisGuard.sln
-├── src/
-│   ├── AegisGuard.Core/          # Cross-platform .NET 8 security engines, analyzers & models
-│   └── AegisGuard.App/           # Windows .NET 8 WPF desktop UI & System Tray agent
-├── tests/
-│   └── AegisGuard.Core.Tests/    # xUnit test suite
-└── scripts/
-    └── build-windows.ps1         # Single-file win-x64 publish script
-```
-
-## Building & Running on Windows 10/11
-
-### Prerequisites
-- Windows 10 (1903+) or Windows 11
-- [.NET 8 SDK](https://dotnet.microsoft.com/download/dotnet/8.0)
-
-### Run in Development
-```powershell
-dotnet run --project src\AegisGuard.App\AegisGuard.App.csproj
-```
-
-### Publish Standalone Single-File `AegisGuard.exe`
-```powershell
-# Framework-dependent (~small exe, requires .NET 8 Desktop Runtime on target PC)
-.\scripts\build-windows.ps1
-
-# Self-contained (zero prerequisites on target Windows PC)
-.\scripts\build-windows.ps1 -SelfContained
-```
-
-> **Administrator Privileges:** AegisGuard launches as a standard user for daily monitoring and Smart Scans. Privileged actions (Managed Defender hardening, DNS changes, host isolation, and HKLM/Service foothold remediation) automatically prompt you to elevate via UAC using the built-in **Restart as Administrator** button.
-
-## Honest Scope Note
-Unlike commercial Avast (which ships an EV code-signed Windows kernel minifilter driver) or commercial Huntress (which pairs its agent with a 24/7 human SOC team), AegisGuard achieves strong real-world protection natively by orchestrating **Microsoft Defender's kernel engine**, **Windows Firewall**, **DNS-over-HTTPS**, **Winget**, and **real-time user-mode foothold & canary defense** locally on your machine.
+> **Windows Security Center Note:** ReconCore operates as an independent user-mode real-time scanner, heuristic engine, behavioral monitor, and encrypted quarantine vault without requiring Microsoft Defender for its scans. Note that formally registering a third-party AV in Windows Security Center (`ROOT\SecurityCenter2`) to replace Windows' built-in kernel AV service requires a private Microsoft Virus Initiative (MVI) agreement and EV-signed ELAM kernel driver.

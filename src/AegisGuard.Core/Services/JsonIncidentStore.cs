@@ -126,7 +126,7 @@ public sealed class JsonIncidentStore : IIncidentStore
         string? outputPath = null,
         CancellationToken ct = default)
     {
-        var path = outputPath ?? Path.Combine(DataDirectory, $"AegisGuard_Report_{DateTime.UtcNow:yyyyMMdd_HHmmss}.html");
+        var path = outputPath ?? Path.Combine(DataDirectory, $"ReconDefender_Report_{DateTime.UtcNow:yyyyMMdd_HHmmss}.html");
         var footholdList = footholds.ToList();
         var canaryList = canaries.ToList();
         var incidentList = incidents.ToList();
@@ -140,19 +140,19 @@ public sealed class JsonIncidentStore : IIncidentStore
 
         var sb = new StringBuilder();
         sb.AppendLine("<!DOCTYPE html><html lang='en'><head><meta charset='utf-8'>");
-        sb.AppendLine("<title>AegisGuard Endpoint Security Report</title>");
+        sb.AppendLine("<title>ReconDefender Endpoint Security Report</title>");
         sb.AppendLine("<style>body{font-family:'Segoe UI',system-ui,sans-serif;background:#0b1120;color:#e2e8f0;margin:0;padding:32px;}");
         sb.AppendLine(".card{background:#111827;border:1px solid #1e293b;border-radius:12px;padding:20px;margin-bottom:20px;}");
         sb.AppendLine("h1,h2{margin-top:0;color:#f8fafc;} table{width:100%;border-collapse:collapse;font-size:13px;}");
         sb.AppendLine("th,td{text-align:left;padding:10px;border-bottom:1px solid #1e293b;} th{color:#94a3b8;text-transform:uppercase;font-size:11px;}");
         sb.AppendLine(".pill{display:inline-block;padding:3px 10px;border-radius:999px;font-weight:600;font-size:12px;}</style></head><body>");
-        sb.AppendLine($"<h1>AegisGuard Endpoint Security &amp; EDR Report</h1>");
+        sb.AppendLine($"<h1>ReconDefender Endpoint Security &amp; EDR Report</h1>");
         sb.AppendLine($"<p style='color:#94a3b8'>Host: <strong>{Esc(Environment.MachineName)}</strong> &middot; Generated: {DateTime.UtcNow:yyyy-MM-dd HH:mm:ss} UTC</p>");
 
         sb.AppendLine($"<div class='card'><span class='pill' style='background:{badgeColor};color:#0b1120'>Score: {posture.Score}/100 &mdash; {Esc(posture.Headline)}</span>");
         sb.AppendLine($"<p>{Esc(posture.Subheadline)}</p></div>");
 
-        sb.AppendLine("<div class='card'><h2>Persistent Footholds (Huntress EDR)</h2><table><tr><th>Risk</th><th>Name</th><th>Category</th><th>Signed</th><th>Reasons</th><th>Command</th></tr>");
+        sb.AppendLine("<div class='card'><h2>Persistence Hunter (Footholds Audit)</h2><table><tr><th>Risk</th><th>Name</th><th>Category</th><th>Signed</th><th>Reasons</th><th>Command</th></tr>");
         foreach (var f in footholdList.Take(50))
         {
             sb.AppendLine($"<tr><td>{f.RiskLevel} ({f.RiskScore})</td><td>{Esc(f.Name)}</td><td>{Esc(f.CategoryDisplay)}</td><td>{(f.IsSigned ? "Yes" : "No")}</td><td>{Esc(f.RiskReasonsSummary)}</td><td><code>{Esc(f.CommandLine)}</code></td></tr>");

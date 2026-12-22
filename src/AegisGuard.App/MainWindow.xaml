@@ -1,9 +1,9 @@
 <Window x:Class="AegisGuard.App.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="AegisGuard — Unified Endpoint Security &amp; EDR"
-        Height="780" Width="1240"
-        MinHeight="680" MinWidth="1040"
+        Title="ReconDefender — Autonomous Endpoint Security, EDR &amp; Tune-Up"
+        Height="810" Width="1290"
+        MinHeight="700" MinWidth="1080"
         WindowStartupLocation="CenterScreen"
         Background="{StaticResource BgDeep}"
         Foreground="{StaticResource TextPrimary}"
@@ -11,7 +11,7 @@
 
     <Grid>
         <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="244"/>
+            <ColumnDefinition Width="248"/>
             <ColumnDefinition Width="*"/>
         </Grid.ColumnDefinitions>
 
@@ -19,18 +19,18 @@
         <Border Grid.Column="0" Background="{StaticResource BgSidebar}" BorderBrush="{StaticResource BorderSubtle}" BorderThickness="0,0,1,0">
             <DockPanel LastChildFill="True">
                 <!-- Brand Header -->
-                <StackPanel DockPanel.Dock="Top" Margin="18,22,18,18">
+                <StackPanel DockPanel.Dock="Top" Margin="18,20,18,14">
                     <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                        <Border Width="36" Height="36" CornerRadius="10" Background="{StaticResource AccentEmerald}">
-                            <TextBlock Text="&#x1F6E1;" FontSize="18" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="#04120D"/>
+                        <Border Width="38" Height="38" CornerRadius="10" Background="{StaticResource AccentEmerald}">
+                            <TextBlock Text="&#x1F6E1;" FontSize="19" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="#04120D"/>
                         </Border>
                         <StackPanel Margin="11,0,0,0" VerticalAlignment="Center">
-                            <TextBlock Text="AegisGuard" FontSize="18" FontWeight="Bold" Foreground="{StaticResource TextPrimary}"/>
-                            <TextBlock Text="AV + HUNTRESS EDR" FontSize="10" FontWeight="SemiBold" Foreground="{StaticResource AccentCyan}"/>
+                            <TextBlock Text="ReconDefender" FontSize="18" FontWeight="Bold" Foreground="{StaticResource TextPrimary}"/>
+                            <TextBlock Text="AUTONOMOUS AV &#x2022; EDR &#x2022; TUNE-UP" FontSize="9.5" FontWeight="SemiBold" Foreground="{StaticResource AccentCyan}"/>
                         </StackPanel>
                     </StackPanel>
 
-                    <Border Margin="0,14,0,0" Padding="10,7" CornerRadius="8" Background="#131E33" BorderBrush="{StaticResource BorderSubtle}" BorderThickness="1">
+                    <Border Margin="0,12,0,0" Padding="10,7" CornerRadius="8" Background="#131E33" BorderBrush="{StaticResource BorderSubtle}" BorderThickness="1">
                         <StackPanel>
                             <TextBlock Text="{Binding MachineName}" FontSize="12" FontWeight="SemiBold" Foreground="{StaticResource TextPrimary}"/>
                             <StackPanel Orientation="Horizontal" Margin="0,3,0,0">
@@ -42,29 +42,33 @@
                 </StackPanel>
 
                 <!-- Bottom System Controls -->
-                <StackPanel DockPanel.Dock="Bottom" Margin="14,10,14,16">
+                <StackPanel DockPanel.Dock="Bottom" Margin="14,8,14,14">
                     <Button Content="Restart as Administrator"
                             Style="{StaticResource SecondaryButton}"
                             Command="{Binding ElevateCommand}"
                             Visibility="{Binding IsElevated, Converter={StaticResource BoolVisConverter}, ConverterParameter=Invert}"
                             Margin="0,0,0,8"/>
-                    <TextBlock Text="Zero ads • Zero telemetry • Local EDR"
-                               FontSize="10.5" Foreground="{StaticResource TextMuted}"
+                    <TextBlock Text="ReconDefender v2.0 &#x2022; Zero Ads &#x2022; Local Engine"
+                               FontSize="10" Foreground="{StaticResource TextMuted}"
                                HorizontalAlignment="Center"/>
                 </StackPanel>
 
                 <!-- Navigation Menu -->
-                <StackPanel Margin="4,6">
-                    <TextBlock Text="PROTECTION" Margin="16,4,0,6" FontSize="10.5" FontWeight="Bold" Foreground="{StaticResource TextMuted}"/>
-                    <Button Content="&#x26A1;  Status &amp; Smart Scan" Style="{StaticResource NavButton}" Command="{Binding NavigateCommand}" CommandParameter="0"/>
-                    <Button Content="&#x1F50D;  Persistent Footholds" Style="{StaticResource NavButton}" Command="{Binding NavigateCommand}" CommandParameter="1"/>
-                    <Button Content="&#x1F424;  Ransomware Canaries" Style="{StaticResource NavButton}" Command="{Binding NavigateCommand}" CommandParameter="2"/>
-                    <Button Content="&#x1F6E1;  Managed Defender" Style="{StaticResource NavButton}" Command="{Binding NavigateCommand}" CommandParameter="3"/>
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <StackPanel Margin="4,2">
+                        <TextBlock Text="AUTONOMOUS DEFENSE" Margin="16,4,0,5" FontSize="10" FontWeight="Bold" Foreground="{StaticResource TextMuted}"/>
+                        <Button Content="&#x26A1;  Protection Hub" Style="{StaticResource NavButton}" Command="{Binding NavigateCommand}" CommandParameter="0"/>
+                        <Button Content="&#x1F6E1;  ReconCore AV &amp; Vault" Style="{StaticResource NavButton}" Command="{Binding NavigateCommand}" CommandParameter="1"/>
+                        <Button Content="&#x1F9E0;  Behavioral Guard" Style="{StaticResource NavButton}" Command="{Binding NavigateCommand}" CommandParameter="2"/>
+                        <Button Content="&#x1F50D;  Persistence Hunter" Style="{StaticResource NavButton}" Command="{Binding NavigateCommand}" CommandParameter="3"/>
+                        <Button Content="&#x1F424;  Ransomware Canaries" Style="{StaticResource NavButton}" Command="{Binding NavigateCommand}" CommandParameter="4"/>
 
-                    <TextBlock Text="CONSUMER UTILITIES" Margin="16,18,0,6" FontSize="10.5" FontWeight="Bold" Foreground="{StaticResource TextMuted}"/>
-                    <Button Content="&#x1F310;  Web &amp; Wi-Fi Shield" Style="{StaticResource NavButton}" Command="{Binding NavigateCommand}" CommandParameter="4"/>
-                    <Button Content="&#x1F4E6;  Updates &amp; Reports" Style="{StaticResource NavButton}" Command="{Binding NavigateCommand}" CommandParameter="5"/>
-                </StackPanel>
+                        <TextBlock Text="PRIVACY &amp; PERFORMANCE" Margin="16,14,0,5" FontSize="10" FontWeight="Bold" Foreground="{StaticResource TextMuted}"/>
+                        <Button Content="&#x1F9EA;  Privacy &amp; Hosts Shield" Style="{StaticResource NavButton}" Command="{Binding NavigateCommand}" CommandParameter="5"/>
+                        <Button Content="&#x1F9F9;  System Tune-Up &amp; Shred" Style="{StaticResource NavButton}" Command="{Binding NavigateCommand}" CommandParameter="6"/>
+                        <Button Content="&#x1F310;  Web, Vault &amp; Updates" Style="{StaticResource NavButton}" Command="{Binding NavigateCommand}" CommandParameter="7"/>
+                    </StackPanel>
+                </ScrollViewer>
             </DockPanel>
         </Border>
 
@@ -74,21 +78,21 @@
             <Border DockPanel.Dock="Top" Background="#0D1526" BorderBrush="{StaticResource BorderSubtle}" BorderThickness="0,0,0,1" Padding="22,12">
                 <DockPanel>
                     <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
-                        <Button Content="Refresh Telemetry" Style="{StaticResource SecondaryButton}" Command="{Binding RefreshAllCommand}" Margin="0,0,10,0"/>
-                        <Button Content="Run Smart Scan" Style="{StaticResource PrimaryButton}" Command="{Binding RunSmartScanCommand}"/>
+                        <Button Content="Refresh All" Style="{StaticResource SecondaryButton}" Command="{Binding RefreshAllCommand}" Margin="0,0,10,0"/>
+                        <Button Content="Run 7-Stage Smart Scan" Style="{StaticResource PrimaryButton}" Command="{Binding RunSmartScanCommand}"/>
                     </StackPanel>
                     <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                         <Ellipse Width="9" Height="9" Fill="{Binding Posture.State, Converter={StaticResource ProtectionBrushConverter}}" VerticalAlignment="Center" Margin="0,0,10,0"/>
-                        <TextBlock Text="{Binding StatusMessage}" Foreground="{StaticResource TextSecondary}" FontSize="12.5" TextTrimming="CharacterEllipsis" MaxWidth="620" VerticalAlignment="Center"/>
+                        <TextBlock Text="{Binding StatusMessage}" Foreground="{StaticResource TextSecondary}" FontSize="12.5" TextTrimming="CharacterEllipsis" MaxWidth="640" VerticalAlignment="Center"/>
                     </StackPanel>
                 </DockPanel>
             </Border>
 
-            <!-- TAB 0: DASHBOARD & SMART SCAN -->
+            <!-- TAB 0: PROTECTION HUB & 7-STAGE SMART SCAN -->
             <ScrollViewer Visibility="{Binding SelectedTabIndex, Converter={StaticResource TabVisConverter}, ConverterParameter=0}" VerticalScrollBarVisibility="Auto">
                 <StackPanel Margin="26,22,26,28">
-                    <!-- Avast-Style Hero Protection Banner -->
-                    <Border Style="{StaticResource CardBorder}" Padding="26">
+                    <!-- Hero Protection Status Card -->
+                    <Border Style="{StaticResource CardBorder}" Padding="24">
                         <Grid>
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="Auto"/>
@@ -107,19 +111,19 @@
                                 </StackPanel>
                             </Border>
 
-                            <!-- Headline & Live Scan Progress -->
+                            <!-- Headline & Progress (Fixed Right-Dock Alignment!) -->
                             <StackPanel Grid.Column="1" VerticalAlignment="Center">
                                 <TextBlock Text="{Binding Posture.Headline}" FontSize="26" FontWeight="Bold" Foreground="{StaticResource TextPrimary}"/>
-                                <TextBlock Text="{Binding Posture.Subheadline}" FontSize="13.5" Foreground="{StaticResource TextSecondary}" TextWrapping="Wrap" Margin="0,6,0,14"/>
+                                <TextBlock Text="{Binding Posture.Subheadline}" FontSize="13.5" Foreground="{StaticResource TextSecondary}" TextWrapping="Wrap" Margin="0,5,0,14"/>
 
                                 <Grid>
                                     <Grid.RowDefinitions>
                                         <RowDefinition Height="Auto"/>
                                         <RowDefinition Height="Auto"/>
                                     </Grid.RowDefinitions>
-                                    <DockPanel Margin="0,0,0,5">
+                                    <DockPanel Margin="0,0,0,5" LastChildFill="True">
+                                        <TextBlock DockPanel.Dock="Right" Text="{Binding ScanProgressPercent, StringFormat={}{0}%}" FontSize="12" FontWeight="SemiBold" Foreground="{StaticResource TextSecondary}" Margin="12,0,0,0"/>
                                         <TextBlock Text="{Binding ScanStageText}" FontSize="12" FontWeight="SemiBold" Foreground="{StaticResource AccentCyan}"/>
-                                        <TextBlock Text="{Binding ScanProgressPercent, StringFormat={}{0}%}" DockPanel.Dock="Right" FontSize="12" Foreground="{StaticResource TextSecondary}"/>
                                     </DockPanel>
                                     <ProgressBar Grid.Row="1" Height="8" Value="{Binding ScanProgressPercent}" Maximum="100"
                                                  Background="#1E293B" Foreground="{StaticResource AccentEmerald}" BorderThickness="0"/>
@@ -129,79 +133,85 @@
 
                             <StackPanel Grid.Column="2" VerticalAlignment="Center" Margin="22,0,0,0">
                                 <Button Content="RUN SMART SCAN" Style="{StaticResource PrimaryButton}" Padding="24,14" FontSize="14" Command="{Binding RunSmartScanCommand}"/>
-                                <Button Content="Harden PC Now" Style="{StaticResource SecondaryButton}" Margin="0,10,0,0" Command="{Binding ApplyBaselineHardeningCommand}"/>
+                                <Button Content="1-Click OS Hardening" Style="{StaticResource SecondaryButton}" Margin="0,10,0,0" Command="{Binding ApplyBaselineHardeningCommand}"/>
                             </StackPanel>
                         </Grid>
                     </Border>
 
-                    <!-- 4 Core Pillar Cards -->
-                    <UniformGrid Columns="4" Margin="0,18,0,0">
-                        <Border Style="{StaticResource CardBorder}" Margin="0,0,10,0">
+                    <!-- 4 Quick-Access Pillar Cards -->
+                    <UniformGrid Columns="4" Margin="0,16,0,0">
+                        <Border Style="{StaticResource CardBorder}" Margin="0,0,8,0">
                             <StackPanel>
                                 <DockPanel>
-                                    <TextBlock Text="Managed Defender" FontWeight="SemiBold" FontSize="14"/>
-                                    <Ellipse DockPanel.Dock="Right" Width="10" Height="10" Fill="{Binding Posture.DefenderHealthy, Converter={StaticResource BoolStatusBrushConverter}}"/>
+                                    <Ellipse DockPanel.Dock="Right" Width="10" Height="10" Fill="{Binding Posture.CoreShieldActive, Converter={StaticResource BoolStatusBrushConverter}}"/>
+                                    <TextBlock Text="ReconCore Shield" FontWeight="SemiBold" FontSize="14"/>
                                 </DockPanel>
-                                <TextBlock Text="Real-time AV, PUA, CFA &amp; Firewall" FontSize="11.5" Foreground="{StaticResource TextMuted}" Margin="0,4,0,12"/>
-                                <Button Content="Open Defender" Style="{StaticResource SecondaryButton}" Command="{Binding NavigateCommand}" CommandParameter="3"/>
+                                <TextBlock Text="Autonomous AV, heuristics &amp; vault" FontSize="11.5" Foreground="{StaticResource TextMuted}" Margin="0,4,0,12"/>
+                                <Button Content="Open ReconCore" Style="{StaticResource SecondaryButton}" Command="{Binding NavigateCommand}" CommandParameter="1"/>
                             </StackPanel>
                         </Border>
 
-                        <Border Style="{StaticResource CardBorder}" Margin="5,0,5,0">
+                        <Border Style="{StaticResource CardBorder}" Margin="4,0,4,0">
                             <StackPanel>
                                 <DockPanel>
-                                    <TextBlock Text="Persistent Footholds" FontWeight="SemiBold" FontSize="14"/>
                                     <Ellipse DockPanel.Dock="Right" Width="10" Height="10" Fill="{Binding Posture.FootholdsHealthy, Converter={StaticResource BoolStatusBrushConverter}}"/>
+                                    <TextBlock Text="Behavioral &amp; Persistence" FontWeight="SemiBold" FontSize="14"/>
                                 </DockPanel>
-                                <TextBlock Text="{Binding Posture.SuspiciousFootholdCount, StringFormat={}{0} suspicious foothold(s) flagged}" FontSize="11.5" Foreground="{StaticResource TextMuted}" Margin="0,4,0,12"/>
-                                <Button Content="Hunt Footholds" Style="{StaticResource SecondaryButton}" Command="{Binding NavigateCommand}" CommandParameter="1"/>
+                                <TextBlock Text="{Binding Posture.SuspiciousFootholdCount, StringFormat={}{0} foothold(s) flagged}" FontSize="11.5" Foreground="{StaticResource TextMuted}" Margin="0,4,0,12"/>
+                                <Button Content="Inspect Processes" Style="{StaticResource SecondaryButton}" Command="{Binding NavigateCommand}" CommandParameter="2"/>
                             </StackPanel>
                         </Border>
 
-                        <Border Style="{StaticResource CardBorder}" Margin="5,0,5,0">
+                        <Border Style="{StaticResource CardBorder}" Margin="4,0,4,0">
                             <StackPanel>
                                 <DockPanel>
-                                    <TextBlock Text="Ransomware Canaries" FontWeight="SemiBold" FontSize="14"/>
                                     <Ellipse DockPanel.Dock="Right" Width="10" Height="10" Fill="{Binding Posture.CanariesArmed, Converter={StaticResource BoolStatusBrushConverter}}"/>
+                                    <TextBlock Text="Ransomware Canaries" FontWeight="SemiBold" FontSize="14"/>
                                 </DockPanel>
-                                <TextBlock Text="{Binding Canaries.Count, StringFormat={}{0} decoy trap(s) deployed}" FontSize="11.5" Foreground="{StaticResource TextMuted}" Margin="0,4,0,12"/>
-                                <Button Content="Manage Canaries" Style="{StaticResource SecondaryButton}" Command="{Binding NavigateCommand}" CommandParameter="2"/>
+                                <TextBlock Text="{Binding Canaries.Count, StringFormat={}{0} decoy trap(s) armed}" FontSize="11.5" Foreground="{StaticResource TextMuted}" Margin="0,4,0,12"/>
+                                <Button Content="Manage Canaries" Style="{StaticResource SecondaryButton}" Command="{Binding NavigateCommand}" CommandParameter="4"/>
                             </StackPanel>
                         </Border>
 
-                        <Border Style="{StaticResource CardBorder}" Margin="10,0,0,0">
+                        <Border Style="{StaticResource CardBorder}" Margin="8,0,0,0">
                             <StackPanel>
                                 <DockPanel>
-                                    <TextBlock Text="Web &amp; DNS Shield" FontWeight="SemiBold" FontSize="14"/>
-                                    <Ellipse DockPanel.Dock="Right" Width="10" Height="10" Fill="{Binding Posture.WebShieldActive, Converter={StaticResource BoolStatusBrushConverter}}"/>
+                                    <Ellipse DockPanel.Dock="Right" Width="10" Height="10" Fill="{Binding Posture.PrivacyImmunized, Converter={StaticResource BoolStatusBrushConverter}}"/>
+                                    <TextBlock Text="Privacy &amp; Tune-Up" FontWeight="SemiBold" FontSize="14"/>
                                 </DockPanel>
-                                <TextBlock Text="{Binding DnsStatus.ActiveProfileName}" FontSize="11.5" Foreground="{StaticResource TextMuted}" Margin="0,4,0,12" TextTrimming="CharacterEllipsis"/>
-                                <Button Content="Configure Shield" Style="{StaticResource SecondaryButton}" Command="{Binding NavigateCommand}" CommandParameter="4"/>
+                                <TextBlock Text="Hosts shield, junk cleaner &amp; shredder" FontSize="11.5" Foreground="{StaticResource TextMuted}" Margin="0,4,0,12"/>
+                                <Button Content="Open Privacy Shield" Style="{StaticResource SecondaryButton}" Command="{Binding NavigateCommand}" CommandParameter="5"/>
                             </StackPanel>
                         </Border>
                     </UniformGrid>
 
-                    <!-- Smart Scan Breakdown + Actionable Recommendations -->
-                    <Grid Margin="0,18,0,0">
+                    <!-- Smart Scan Breakdown + Priority Recommendations (Wrapped, No Clipping!) -->
+                    <Grid Margin="0,16,0,0">
                         <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="1.2*"/>
+                            <ColumnDefinition Width="1.45*"/>
                             <ColumnDefinition Width="*"/>
                         </Grid.ColumnDefinitions>
 
                         <Border Grid.Column="0" Style="{StaticResource CardBorder}" Margin="0,0,10,0">
                             <StackPanel>
-                                <TextBlock Text="Smart Scan Module Breakdown" FontSize="15" FontWeight="SemiBold" Margin="0,0,0,12"/>
-                                <DataGrid ItemsSource="{Binding SmartScanStages}" Height="215">
+                                <TextBlock Text="7-Stage Smart Scan Breakdown" FontSize="15" FontWeight="SemiBold" Margin="0,0,0,10"/>
+                                <DataGrid ItemsSource="{Binding SmartScanStages}" MinHeight="240" MaxHeight="310" RowHeight="NaN">
                                     <DataGrid.Columns>
-                                        <DataGridTextColumn Header="Module" Binding="{Binding StageName}" Width="210"/>
-                                        <DataGridTemplateColumn Header="Severity" Width="85">
+                                        <DataGridTextColumn Header="Module" Binding="{Binding StageName}" Width="195"/>
+                                        <DataGridTemplateColumn Header="Status" Width="78">
                                             <DataGridTemplateColumn.CellTemplate>
                                                 <DataTemplate>
-                                                    <TextBlock Text="{Binding Severity}" FontWeight="SemiBold" Foreground="{Binding Severity, Converter={StaticResource RiskBrushConverter}}"/>
+                                                    <TextBlock Text="{Binding Severity}" FontWeight="SemiBold" Foreground="{Binding Severity, Converter={StaticResource RiskBrushConverter}}" Margin="0,6"/>
                                                 </DataTemplate>
                                             </DataGridTemplateColumn.CellTemplate>
                                         </DataGridTemplateColumn>
-                                        <DataGridTextColumn Header="Result" Binding="{Binding Summary}" Width="*"/>
+                                        <DataGridTemplateColumn Header="Result" Width="*">
+                                            <DataGridTemplateColumn.CellTemplate>
+                                                <DataTemplate>
+                                                    <TextBlock Text="{Binding Summary}" TextWrapping="Wrap" Margin="0,6"/>
+                                                </DataTemplate>
+                                            </DataGridTemplateColumn.CellTemplate>
+                                        </DataGridTemplateColumn>
                                     </DataGrid.Columns>
                                 </DataGrid>
                             </StackPanel>
@@ -209,7 +219,7 @@
 
                         <Border Grid.Column="1" Style="{StaticResource CardBorder}" Margin="10,0,0,0">
                             <StackPanel>
-                                <TextBlock Text="Priority Recommendations" FontSize="15" FontWeight="SemiBold" Margin="0,0,0,12"/>
+                                <TextBlock Text="Priority Recommendations" FontSize="15" FontWeight="SemiBold" Margin="0,0,0,10"/>
                                 <ItemsControl ItemsSource="{Binding Posture.Recommendations}">
                                     <ItemsControl.ItemTemplate>
                                         <DataTemplate>
@@ -225,8 +235,172 @@
                 </StackPanel>
             </ScrollViewer>
 
-            <!-- TAB 1: HUNTRESS-STYLE PERSISTENT FOOTHOLDS HUNTER -->
-            <Grid Visibility="{Binding SelectedTabIndex, Converter={StaticResource TabVisConverter}, ConverterParameter=1}" Margin="24,20">
+            <!-- TAB 1: RECONCORE AUTONOMOUS AV ENGINE & ENCRYPTED QUARANTINE VAULT -->
+            <ScrollViewer Visibility="{Binding SelectedTabIndex, Converter={StaticResource TabVisConverter}, ConverterParameter=1}" VerticalScrollBarVisibility="Auto">
+                <StackPanel Margin="24,20,24,28">
+                    <DockPanel Margin="0,0,0,14">
+                        <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                            <Button Content="Quick Scan" Style="{StaticResource PrimaryButton}" Command="{Binding RunCoreQuickScanCommand}" Margin="0,0,8,0"/>
+                            <Button Content="Scan Custom Folder..." Style="{StaticResource SecondaryButton}" Command="{Binding ScanCustomFolderCommand}" Margin="0,0,8,0"/>
+                            <Button Content="Safe Engine Test (EICAR)" Style="{StaticResource SecondaryButton}" Command="{Binding RunSafeEngineTestCommand}"/>
+                        </StackPanel>
+                        <StackPanel>
+                            <TextBlock Text="ReconCore Autonomous Antivirus &amp; Quarantine Vault" FontSize="22" FontWeight="Bold"/>
+                            <TextBlock Text="{Binding CoreScanStatus}" FontSize="12.5" Foreground="{StaticResource TextSecondary}" Margin="0,3,0,0"/>
+                        </StackPanel>
+                    </DockPanel>
+
+                    <!-- Real-Time Shield Controls -->
+                    <Border Style="{StaticResource CardBorder}" Margin="0,0,0,14" Padding="16">
+                        <DockPanel>
+                            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                                <CheckBox Content="Auto-Quarantine Critical Threats" IsChecked="{Binding AutoQuarantineCritical}" Foreground="{StaticResource TextPrimary}" VerticalAlignment="Center" Margin="0,0,16,0"/>
+                                <Button Content="Toggle Real-Time Shield" Style="{StaticResource PrimaryButton}" Command="{Binding ToggleCoreShieldCommand}"/>
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                <Ellipse Width="12" Height="12" Fill="{Binding IsCoreShieldEnabled, Converter={StaticResource BoolStatusBrushConverter}}" Margin="0,0,10,0"/>
+                                <TextBlock Text="ReconCore Real-Time File Guard: " FontSize="14" FontWeight="SemiBold"/>
+                                <TextBlock Text="{Binding IsCoreShieldEnabled}" FontSize="14" FontWeight="Bold" Foreground="{StaticResource AccentEmerald}" Margin="0,0,22,0"/>
+                                <TextBlock Text="{Binding CoreSignatureCount, StringFormat=Active Heuristic/Signature Rules: {0}}" FontSize="12.5" Foreground="{StaticResource TextSecondary}" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </DockPanel>
+                    </Border>
+
+                    <!-- Detected Threats Table -->
+                    <Border Style="{StaticResource CardBorder}" Margin="0,0,0,14" Padding="14">
+                        <StackPanel>
+                            <DockPanel Margin="0,0,0,8">
+                                <Button DockPanel.Dock="Right" Content="Quarantine Selected Threat" Style="{StaticResource DangerButton}" Command="{Binding QuarantineSelectedThreatCommand}"/>
+                                <TextBlock Text="ReconCore Threat Detections" FontSize="14.5" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                            </DockPanel>
+                            <DataGrid ItemsSource="{Binding CoreDetections}" SelectedItem="{Binding SelectedCoreThreat}" Height="165">
+                                <DataGrid.Columns>
+                                    <DataGridTemplateColumn Header="Severity" Width="85">
+                                        <DataGridTemplateColumn.CellTemplate>
+                                            <DataTemplate>
+                                                <TextBlock Text="{Binding Severity}" FontWeight="Bold" Foreground="{Binding Severity, Converter={StaticResource RiskBrushConverter}}"/>
+                                            </DataTemplate>
+                                        </DataGridTemplateColumn.CellTemplate>
+                                    </DataGridTemplateColumn>
+                                    <DataGridTextColumn Header="Threat Signature" Binding="{Binding ThreatName}" Width="220"/>
+                                    <DataGridTextColumn Header="Engine" Binding="{Binding DetectionEngine}" Width="165"/>
+                                    <DataGridTextColumn Header="Quarantined" Binding="{Binding IsQuarantined}" Width="90"/>
+                                    <DataGridTextColumn Header="File Path" Binding="{Binding FilePath}" Width="*"/>
+                                </DataGrid.Columns>
+                            </DataGrid>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- AES-256 Encrypted Quarantine Vault -->
+                    <Border Style="{StaticResource CardBorder}" Margin="0,0,0,14" Padding="14">
+                        <StackPanel>
+                            <DockPanel Margin="0,0,0,8">
+                                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                                    <Button Content="Restore Selected" Style="{StaticResource SecondaryButton}" Command="{Binding RestoreQuarantineCommand}" Margin="0,0,8,0"/>
+                                    <Button Content="Permanently Delete" Style="{StaticResource DangerButton}" Command="{Binding DeleteQuarantineCommand}"/>
+                                </StackPanel>
+                                <TextBlock Text="AES-256-GCM Encrypted Quarantine Vault" FontSize="14.5" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                            </DockPanel>
+                            <DataGrid ItemsSource="{Binding QuarantineItems}" SelectedItem="{Binding SelectedQuarantineItem}" Height="155">
+                                <DataGrid.Columns>
+                                    <DataGridTextColumn Header="Quarantined (UTC)" Binding="{Binding QuarantinedUtc, StringFormat=yyyy-MM-dd HH:mm}" Width="135"/>
+                                    <DataGridTextColumn Header="File" Binding="{Binding FileName}" Width="180"/>
+                                    <DataGridTextColumn Header="Threat Name" Binding="{Binding ThreatName}" Width="210"/>
+                                    <DataGridTextColumn Header="Original Location" Binding="{Binding OriginalPath}" Width="*"/>
+                                </DataGrid.Columns>
+                            </DataGrid>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Secondary OS Firewall & Exploit Guard Policy Sync -->
+                    <Border Style="{StaticResource CardBorder}" Padding="16">
+                        <StackPanel>
+                            <DockPanel Margin="0,0,0,10">
+                                <Button DockPanel.Dock="Right" Content="Apply Full OS &amp; Firewall Hardening" Style="{StaticResource SecondaryButton}" Command="{Binding ApplyBaselineHardeningCommand}"/>
+                                <StackPanel>
+                                    <TextBlock Text="OS Firewall &amp; Exploit Policy Sync (Secondary Layer)" FontSize="14.5" FontWeight="SemiBold"/>
+                                    <TextBlock Text="Coordinates Windows Firewall, Controlled Folder Access, PUA Blocking &amp; Network Protection alongside ReconCore." FontSize="11.5" Foreground="{StaticResource TextSecondary}"/>
+                                </StackPanel>
+                            </DockPanel>
+                            <UniformGrid Columns="4">
+                                <Button Content="{Binding OsShieldStatus.AllFirewallsEnabled, StringFormat=Firewall All: {0}}" Style="{StaticResource SecondaryButton}" Command="{Binding ToggleHardeningCommand}" CommandParameter="WindowsFirewallAllProfiles" Margin="0,0,8,0"/>
+                                <Button Content="{Binding OsShieldStatus.ControlledFolderAccessEnabled, StringFormat=Folder Lock: {0}}" Style="{StaticResource SecondaryButton}" Command="{Binding ToggleHardeningCommand}" CommandParameter="ControlledFolderAccess" Margin="4,0,4,0"/>
+                                <Button Content="{Binding OsShieldStatus.PuaProtectionEnabled, StringFormat=PUA Block: {0}}" Style="{StaticResource SecondaryButton}" Command="{Binding ToggleHardeningCommand}" CommandParameter="PuaProtection" Margin="4,0,4,0"/>
+                                <Button Content="{Binding OsShieldStatus.NetworkProtectionEnabled, StringFormat=Net Guard: {0}}" Style="{StaticResource SecondaryButton}" Command="{Binding ToggleHardeningCommand}" CommandParameter="NetworkProtection" Margin="8,0,0,0"/>
+                            </UniformGrid>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </ScrollViewer>
+
+            <!-- TAB 2: BEHAVIORAL PROCESS GUARD, ACTIVE SOCKETS & SYSTEM ROLLBACK -->
+            <Grid Visibility="{Binding SelectedTabIndex, Converter={StaticResource TabVisConverter}, ConverterParameter=2}" Margin="24,20">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="1.15*"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <DockPanel Grid.Row="0" Margin="0,0,0,14">
+                    <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                        <Button Content="Create System Rollback Point" Style="{StaticResource SecondaryButton}" Command="{Binding CreateRestorePointCommand}" Margin="0,0,8,0"/>
+                        <Button Content="Terminate Selected Process" Style="{StaticResource DangerButton}" Command="{Binding TerminateProcessCommand}" Margin="0,0,8,0"/>
+                        <Button Content="Scan Processes &amp; Sockets" Style="{StaticResource PrimaryButton}" Command="{Binding ScanProcessesCommand}"/>
+                    </StackPanel>
+                    <StackPanel>
+                        <TextBlock Text="Behavioral Process Guard &amp; Rollback Defense" FontSize="22" FontWeight="Bold"/>
+                        <TextBlock Text="Monitors live processes for shadow-copy wiping, system-name masquerading, obfuscated scripts, and active network sockets." FontSize="12.5" Foreground="{StaticResource TextSecondary}" Margin="0,3,0,0"/>
+                    </StackPanel>
+                </DockPanel>
+
+                <Border Grid.Row="1" Style="{StaticResource CardBorder}" Margin="0,0,0,12" Padding="14">
+                    <DockPanel>
+                        <TextBlock DockPanel.Dock="Top" Text="Live Process Behavioral Analysis" FontSize="14" FontWeight="SemiBold" Margin="0,0,0,8"/>
+                        <DataGrid ItemsSource="{Binding RunningProcesses}" SelectedItem="{Binding SelectedProcess}">
+                            <DataGrid.Columns>
+                                <DataGridTemplateColumn Header="Risk" Width="85">
+                                    <DataGridTemplateColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <TextBlock Text="{Binding RiskLevel}" FontWeight="Bold" Foreground="{Binding RiskLevel, Converter={StaticResource RiskBrushConverter}}"/>
+                                        </DataTemplate>
+                                    </DataGridTemplateColumn.CellTemplate>
+                                </DataGridTemplateColumn>
+                                <DataGridTextColumn Header="PID" Binding="{Binding ProcessId}" Width="65"/>
+                                <DataGridTextColumn Header="Process" Binding="{Binding ProcessName}" Width="160"/>
+                                <DataGridTextColumn Header="RAM (MB)" Binding="{Binding MemoryMb}" Width="80"/>
+                                <DataGridTextColumn Header="Behavioral Assessment" Binding="{Binding RiskReasonsSummary}" Width="260"/>
+                                <DataGridTextColumn Header="Command Line" Binding="{Binding CommandLine}" Width="*"/>
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </DockPanel>
+                </Border>
+
+                <Border Grid.Row="2" Style="{StaticResource CardBorder}" Padding="14">
+                    <DockPanel>
+                        <TextBlock DockPanel.Dock="Top" Text="Active Outbound &amp; Listening TCP Connections" FontSize="14" FontWeight="SemiBold" Margin="0,0,0,8"/>
+                        <DataGrid ItemsSource="{Binding ActiveConnections}">
+                            <DataGrid.Columns>
+                                <DataGridTemplateColumn Header="Risk" Width="80">
+                                    <DataGridTemplateColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <TextBlock Text="{Binding RiskLevel}" FontWeight="Bold" Foreground="{Binding RiskLevel, Converter={StaticResource RiskBrushConverter}}"/>
+                                        </DataTemplate>
+                                    </DataGridTemplateColumn.CellTemplate>
+                                </DataGridTemplateColumn>
+                                <DataGridTextColumn Header="Process" Binding="{Binding ProcessName}" Width="150"/>
+                                <DataGridTextColumn Header="PID" Binding="{Binding ProcessId}" Width="65"/>
+                                <DataGridTextColumn Header="Remote IP" Binding="{Binding RemoteAddress}" Width="140"/>
+                                <DataGridTextColumn Header="Port" Binding="{Binding RemotePort}" Width="65"/>
+                                <DataGridTextColumn Header="State" Binding="{Binding State}" Width="95"/>
+                                <DataGridTextColumn Header="Notes" Binding="{Binding RiskNote}" Width="*"/>
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </DockPanel>
+                </Border>
+            </Grid>
+
+            <!-- TAB 3: PERSISTENCE HUNTER -->
+            <Grid Visibility="{Binding SelectedTabIndex, Converter={StaticResource TabVisConverter}, ConverterParameter=3}" Margin="24,20">
                 <Grid.RowDefinitions>
                     <RowDefinition Height="Auto"/>
                     <RowDefinition Height="Auto"/>
@@ -240,12 +414,11 @@
                         <Button Content="Hunt Footholds Now" Style="{StaticResource PrimaryButton}" Command="{Binding ScanFootholdsCommand}"/>
                     </StackPanel>
                     <StackPanel>
-                        <TextBlock Text="Persistent Footholds Hunter (Huntress EDR)" FontSize="22" FontWeight="Bold"/>
-                        <TextBlock Text="Inspects Registry Run keys, Scheduled Tasks, Services, WMI Event Subscriptions, Startup folders, and Winlogon for LOLBins, unsigned staging paths, and baseline drift." FontSize="12.5" Foreground="{StaticResource TextSecondary}" Margin="0,3,0,0"/>
+                        <TextBlock Text="Persistence Hunter (Autoruns &amp; Footholds EDR)" FontSize="22" FontWeight="Bold"/>
+                        <TextBlock Text="Audits Registry Run keys, Scheduled Tasks, Services, WMI Subscriptions, Startup folders, and Winlogon for unauthorized persistence." FontSize="12.5" Foreground="{StaticResource TextSecondary}" Margin="0,3,0,0"/>
                     </StackPanel>
                 </DockPanel>
 
-                <!-- Filter Bar -->
                 <Border Grid.Row="1" Style="{StaticResource CardBorder}" Padding="12" Margin="0,0,0,12">
                     <DockPanel>
                         <CheckBox Content="Flagged / Suspicious Only" IsChecked="{Binding ShowSuspiciousFootholdsOnly}" Foreground="{StaticResource TextPrimary}" VerticalAlignment="Center" Margin="0,0,16,0"/>
@@ -254,10 +427,9 @@
                     </DockPanel>
                 </Border>
 
-                <!-- Footholds DataGrid -->
                 <DataGrid Grid.Row="2" ItemsSource="{Binding FilteredFootholds}" SelectedItem="{Binding SelectedFoothold}">
                     <DataGrid.Columns>
-                        <DataGridTemplateColumn Header="Risk" Width="95">
+                        <DataGridTemplateColumn Header="Risk" Width="90">
                             <DataGridTemplateColumn.CellTemplate>
                                 <DataTemplate>
                                     <TextBlock Text="{Binding RiskLevel}" FontWeight="Bold" Foreground="{Binding RiskLevel, Converter={StaticResource RiskBrushConverter}}"/>
@@ -273,7 +445,6 @@
                     </DataGrid.Columns>
                 </DataGrid>
 
-                <!-- Selected Foothold Inspector & One-Click Remediation -->
                 <Border Grid.Row="3" Style="{StaticResource CardBorder}" Margin="0,12,0,0" Padding="16">
                     <DockPanel>
                         <Button DockPanel.Dock="Right" Content="Quarantine / Disable Selected" Style="{StaticResource DangerButton}" Command="{Binding RemediateFootholdCommand}" VerticalAlignment="Center" Margin="16,0,0,0"/>
@@ -287,8 +458,8 @@
                 </Border>
             </Grid>
 
-            <!-- TAB 2: HUNTRESS-STYLE RANSOMWARE CANARIES -->
-            <Grid Visibility="{Binding SelectedTabIndex, Converter={StaticResource TabVisConverter}, ConverterParameter=2}" Margin="24,20">
+            <!-- TAB 4: RANSOMWARE CANARY TRAPS -->
+            <Grid Visibility="{Binding SelectedTabIndex, Converter={StaticResource TabVisConverter}, ConverterParameter=4}" Margin="24,20">
                 <Grid.RowDefinitions>
                     <RowDefinition Height="Auto"/>
                     <RowDefinition Height="Auto"/>
@@ -303,29 +474,27 @@
                         <Button Content="Simulate Trip (Test)" Style="{StaticResource SecondaryButton}" Command="{Binding SimulateCanaryTripCommand}"/>
                     </StackPanel>
                     <StackPanel>
-                        <TextBlock Text="Ransomware Canary Traps (Huntress Defense)" FontSize="22" FontWeight="Bold"/>
-                        <TextBlock Text="Places hidden decoy files across user directories monitored in real time. Unauthorized encryption, renaming, or deletion fires an instant critical alarm." FontSize="12.5" Foreground="{StaticResource TextSecondary}" Margin="0,3,0,0"/>
+                        <TextBlock Text="Ransomware Canary Traps &amp; Host Isolation" FontSize="22" FontWeight="Bold"/>
+                        <TextBlock Text="Deploys hidden decoy files monitored in real time. Unauthorized encryption, renaming, or deletion fires an immediate critical alarm." FontSize="12.5" Foreground="{StaticResource TextSecondary}" Margin="0,3,0,0"/>
                     </StackPanel>
                 </DockPanel>
 
-                <!-- Armed & Emergency Isolation Controls -->
                 <Border Grid.Row="1" Style="{StaticResource CardBorder}" Margin="0,0,0,14" Padding="16">
                     <DockPanel>
                         <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
                             <Button Content="Toggle Real-Time Watcher" Style="{StaticResource SecondaryButton}" Command="{Binding ToggleCanaryMonitoringCommand}" Margin="0,0,10,0"/>
-                            <Button Content="Emergency Host Network Isolation" Style="{StaticResource DangerButton}" Command="{Binding ToggleNetworkIsolationCommand}"/>
+                            <Button Content="Emergency Host Isolation" Style="{StaticResource DangerButton}" Command="{Binding ToggleNetworkIsolationCommand}"/>
                         </StackPanel>
                         <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                             <Ellipse Width="12" Height="12" Fill="{Binding IsCanaryMonitoring, Converter={StaticResource BoolStatusBrushConverter}}" Margin="0,0,10,0"/>
-                            <TextBlock Text="Real-Time FileSystemWatcher Active: " FontSize="13.5" FontWeight="SemiBold"/>
+                            <TextBlock Text="Canary Watcher Active: " FontSize="13.5" FontWeight="SemiBold"/>
                             <TextBlock Text="{Binding IsCanaryMonitoring}" FontSize="13.5" FontWeight="Bold" Foreground="{StaticResource AccentEmerald}" Margin="0,0,24,0"/>
-                            <TextBlock Text="Host Isolated: " FontSize="13.5" FontWeight="SemiBold"/>
+                            <TextBlock Text="Host Network Isolated: " FontSize="13.5" FontWeight="SemiBold"/>
                             <TextBlock Text="{Binding IsNetworkIsolated}" FontSize="13.5" FontWeight="Bold" Foreground="{StaticResource AccentAmber}"/>
                         </StackPanel>
                     </DockPanel>
                 </Border>
 
-                <!-- Deployed Canaries Table -->
                 <Border Grid.Row="2" Style="{StaticResource CardBorder}" Margin="0,0,0,12" Padding="14">
                     <DockPanel>
                         <TextBlock DockPanel.Dock="Top" Text="Deployed Decoy Canary Files" FontSize="14" FontWeight="SemiBold" Margin="0,0,0,8"/>
@@ -346,16 +515,15 @@
                     </DockPanel>
                 </Border>
 
-                <!-- Canary Trip Alerts -->
                 <Border Grid.Row="3" Style="{StaticResource CardBorder}" Padding="14">
                     <DockPanel>
                         <DockPanel DockPanel.Dock="Top" Margin="0,0,0,8">
                             <Button DockPanel.Dock="Right" Content="Acknowledge Alerts" Style="{StaticResource SecondaryButton}" Command="{Binding AcknowledgeAlertsCommand}"/>
-                            <TextBlock Text="Ransomware Canary Trip Alerts &amp; Suspect Processes" FontSize="14" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                            <TextBlock Text="Canary Trip Alerts &amp; Suspect Processes" FontSize="14" FontWeight="SemiBold" VerticalAlignment="Center"/>
                         </DockPanel>
                         <DataGrid ItemsSource="{Binding CanaryAlerts}">
                             <DataGrid.Columns>
-                                <DataGridTextColumn Header="Timestamp (UTC)" Binding="{Binding TimestampUtc, StringFormat=HH:mm:ss}" Width="110"/>
+                                <DataGridTextColumn Header="Time (UTC)" Binding="{Binding TimestampUtc, StringFormat=HH:mm:ss}" Width="100"/>
                                 <DataGridTextColumn Header="Event" Binding="{Binding ChangeType}" Width="145"/>
                                 <DataGridTextColumn Header="Description" Binding="{Binding Description}" Width="*"/>
                                 <DataGridTextColumn Header="Recent Processes Snapshot" Binding="{Binding SuspectsSummary}" Width="260"/>
@@ -365,151 +533,175 @@
                 </Border>
             </Grid>
 
-            <!-- TAB 3: MANAGED MICROSOFT DEFENDER & HARDENING -->
-            <ScrollViewer Visibility="{Binding SelectedTabIndex, Converter={StaticResource TabVisConverter}, ConverterParameter=3}" VerticalScrollBarVisibility="Auto">
+            <!-- TAB 5: PRIVACY, ADWARE & HOSTS IMMUNIZATION -->
+            <ScrollViewer Visibility="{Binding SelectedTabIndex, Converter={StaticResource TabVisConverter}, ConverterParameter=5}" VerticalScrollBarVisibility="Auto">
                 <StackPanel Margin="24,20,24,28">
-                    <DockPanel Margin="0,0,0,16">
-                        <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
-                            <Button Content="Update Definitions" Style="{StaticResource SecondaryButton}" Command="{Binding UpdateSignaturesCommand}" Margin="0,0,8,0"/>
-                            <Button Content="Quick Scan" Style="{StaticResource SecondaryButton}" Command="{Binding RunQuickScanCommand}" Margin="0,0,8,0"/>
-                            <Button Content="Full Scan" Style="{StaticResource SecondaryButton}" Command="{Binding RunFullScanCommand}" Margin="0,0,8,0"/>
-                            <Button Content="Apply Huntress Baseline Hardening" Style="{StaticResource PrimaryButton}" Command="{Binding ApplyBaselineHardeningCommand}"/>
-                        </StackPanel>
-                        <StackPanel>
-                            <TextBlock Text="Managed Microsoft Defender &amp; Hardening" FontSize="22" FontWeight="Bold"/>
-                            <TextBlock Text="{Binding DefenderStatus.DiagnosticMessage}" FontSize="12.5" Foreground="{StaticResource TextSecondary}" Margin="0,3,0,0"/>
-                        </StackPanel>
-                    </DockPanel>
+                    <TextBlock Text="Privacy, Anti-Tracking &amp; System Hosts Immunization" FontSize="22" FontWeight="Bold"/>
+                    <TextBlock Text="Proactively blocks malvertising, browser trackers, adware, and cryptomining domains across all browsers and apps at the OS level." FontSize="12.5" Foreground="{StaticResource TextSecondary}" Margin="0,3,0,18"/>
 
-                    <!-- Telemetry Summary Cards -->
-                    <UniformGrid Columns="4" Margin="0,0,0,16">
+                    <UniformGrid Columns="3" Margin="0,0,0,16">
                         <Border Style="{StaticResource CardBorder}" Margin="0,0,10,0">
                             <StackPanel>
-                                <TextBlock Text="Real-Time Protection" FontSize="12" Foreground="{StaticResource TextMuted}"/>
-                                <TextBlock Text="{Binding DefenderStatus.RealTimeProtectionEnabled}" FontSize="20" FontWeight="Bold" Margin="0,6,0,0"
-                                           Foreground="{Binding DefenderStatus.RealTimeProtectionEnabled, Converter={StaticResource BoolStatusBrushConverter}}"/>
+                                <TextBlock Text="System Hosts Immunization" FontSize="12" Foreground="{StaticResource TextMuted}"/>
+                                <TextBlock Text="{Binding ImmunizationStatus.HostsImmunized}" FontSize="22" FontWeight="Bold" Margin="0,6,0,4"
+                                           Foreground="{Binding ImmunizationStatus.HostsImmunized, Converter={StaticResource BoolStatusBrushConverter}}"/>
+                                <TextBlock Text="{Binding ImmunizationStatus.BlockedDomainCount, StringFormat={}{0} malicious/tracker domains blocked}" FontSize="11.5" Foreground="{StaticResource TextSecondary}"/>
                             </StackPanel>
                         </Border>
+
                         <Border Style="{StaticResource CardBorder}" Margin="5,0,5,0">
                             <StackPanel>
-                                <TextBlock Text="Threat Definitions" FontSize="12" Foreground="{StaticResource TextMuted}"/>
-                                <TextBlock Text="{Binding DefenderStatus.AntivirusSignatureVersion}" FontSize="18" FontWeight="Bold" Margin="0,6,0,0" Foreground="{StaticResource AccentCyan}"/>
+                                <TextBlock Text="Windows Advertising ID Blocked" FontSize="12" Foreground="{StaticResource TextMuted}"/>
+                                <TextBlock Text="{Binding ImmunizationStatus.AdvertisingIdDisabled}" FontSize="22" FontWeight="Bold" Margin="0,6,0,4"
+                                           Foreground="{Binding ImmunizationStatus.AdvertisingIdDisabled, Converter={StaticResource BoolStatusBrushConverter}}"/>
+                                <TextBlock Text="Stops cross-app ad profiling" FontSize="11.5" Foreground="{StaticResource TextSecondary}"/>
                             </StackPanel>
                         </Border>
-                        <Border Style="{StaticResource CardBorder}" Margin="5,0,5,0">
-                            <StackPanel>
-                                <TextBlock Text="Windows Firewall (All)" FontSize="12" Foreground="{StaticResource TextMuted}"/>
-                                <TextBlock Text="{Binding DefenderStatus.AllFirewallsEnabled}" FontSize="20" FontWeight="Bold" Margin="0,6,0,0"
-                                           Foreground="{Binding DefenderStatus.AllFirewallsEnabled, Converter={StaticResource BoolStatusBrushConverter}}"/>
-                            </StackPanel>
-                        </Border>
+
                         <Border Style="{StaticResource CardBorder}" Margin="10,0,0,0">
                             <StackPanel>
-                                <TextBlock Text="Tamper Protection" FontSize="12" Foreground="{StaticResource TextMuted}"/>
-                                <TextBlock Text="{Binding DefenderStatus.TamperProtectionEnabled}" FontSize="20" FontWeight="Bold" Margin="0,6,0,0"
-                                           Foreground="{Binding DefenderStatus.TamperProtectionEnabled, Converter={StaticResource BoolStatusBrushConverter}}"/>
+                                <TextBlock Text="Diagnostic Ad Prompts Reduced" FontSize="12" Foreground="{StaticResource TextMuted}"/>
+                                <TextBlock Text="{Binding ImmunizationStatus.TelemetryReduced}" FontSize="22" FontWeight="Bold" Margin="0,6,0,4"
+                                           Foreground="{Binding ImmunizationStatus.TelemetryReduced, Converter={StaticResource BoolStatusBrushConverter}}"/>
+                                <TextBlock Text="Disables tailored telemetry suggestions" FontSize="11.5" Foreground="{StaticResource TextSecondary}"/>
                             </StackPanel>
                         </Border>
                     </UniformGrid>
 
-                    <!-- One-Click Hardening Controls -->
-                    <Border Style="{StaticResource CardBorder}" Margin="0,0,0,16">
+                    <Border Style="{StaticResource CardBorder}" Margin="0,0,0,16" Padding="20">
                         <StackPanel>
-                            <TextBlock Text="Endpoint Hardening Controls" FontSize="15" FontWeight="SemiBold" Margin="0,0,0,12"/>
-                            <UniformGrid Columns="2">
-                                <Border Background="#0D1526" CornerRadius="8" Padding="14" Margin="0,0,8,8">
-                                    <DockPanel>
-                                        <Button DockPanel.Dock="Right" Content="Toggle" Style="{StaticResource SecondaryButton}" Command="{Binding ToggleHardeningCommand}" CommandParameter="PuaProtection"/>
-                                        <StackPanel>
-                                            <TextBlock Text="Potentially Unwanted App (PUA) Blocking" FontWeight="SemiBold"/>
-                                            <TextBlock Text="{Binding DefenderStatus.PuaProtectionEnabled, StringFormat=Active: {0}}" FontSize="12" Foreground="{StaticResource TextSecondary}" Margin="0,3,0,0"/>
-                                        </StackPanel>
-                                    </DockPanel>
-                                </Border>
-
-                                <Border Background="#0D1526" CornerRadius="8" Padding="14" Margin="8,0,0,8">
-                                    <DockPanel>
-                                        <Button DockPanel.Dock="Right" Content="Toggle" Style="{StaticResource SecondaryButton}" Command="{Binding ToggleHardeningCommand}" CommandParameter="ControlledFolderAccess"/>
-                                        <StackPanel>
-                                            <TextBlock Text="Controlled Folder Access (Ransomware Shield)" FontWeight="SemiBold"/>
-                                            <TextBlock Text="{Binding DefenderStatus.ControlledFolderAccessEnabled, StringFormat=Active: {0}}" FontSize="12" Foreground="{StaticResource TextSecondary}" Margin="0,3,0,0"/>
-                                        </StackPanel>
-                                    </DockPanel>
-                                </Border>
-
-                                <Border Background="#0D1526" CornerRadius="8" Padding="14" Margin="0,0,8,0">
-                                    <DockPanel>
-                                        <Button DockPanel.Dock="Right" Content="Toggle" Style="{StaticResource SecondaryButton}" Command="{Binding ToggleHardeningCommand}" CommandParameter="NetworkProtection"/>
-                                        <StackPanel>
-                                            <TextBlock Text="Exploit Guard Network Protection" FontWeight="SemiBold"/>
-                                            <TextBlock Text="{Binding DefenderStatus.NetworkProtectionEnabled, StringFormat=Active: {0}}" FontSize="12" Foreground="{StaticResource TextSecondary}" Margin="0,3,0,0"/>
-                                        </StackPanel>
-                                    </DockPanel>
-                                </Border>
-
-                                <Border Background="#0D1526" CornerRadius="8" Padding="14" Margin="8,0,0,0">
-                                    <DockPanel>
-                                        <Button DockPanel.Dock="Right" Content="Toggle" Style="{StaticResource SecondaryButton}" Command="{Binding ToggleHardeningCommand}" CommandParameter="CloudProtection"/>
-                                        <StackPanel>
-                                            <TextBlock Text="Cloud-Delivered MAPS Threat Intelligence" FontWeight="SemiBold"/>
-                                            <TextBlock Text="{Binding DefenderStatus.CloudProtectionEnabled, StringFormat=Active: {0}}" FontSize="12" Foreground="{StaticResource TextSecondary}" Margin="0,3,0,0"/>
-                                        </StackPanel>
-                                    </DockPanel>
-                                </Border>
-                            </UniformGrid>
-                        </StackPanel>
-                    </Border>
-
-                    <!-- Recent Defender Detections -->
-                    <Border Style="{StaticResource CardBorder}">
-                        <StackPanel>
-                            <TextBlock Text="Recent Microsoft Defender Threat Detections" FontSize="15" FontWeight="SemiBold" Margin="0,0,0,10"/>
-                            <DataGrid ItemsSource="{Binding DefenderThreats}" Height="210">
-                                <DataGrid.Columns>
-                                    <DataGridTextColumn Header="Threat Name" Binding="{Binding ThreatName}" Width="240"/>
-                                    <DataGridTextColumn Header="Severity" Binding="{Binding Severity}" Width="90"/>
-                                    <DataGridTextColumn Header="Remediated" Binding="{Binding ActionSuccess}" Width="95"/>
-                                    <DataGridTextColumn Header="Detected (UTC)" Binding="{Binding DetectionTimeUtc}" Width="165"/>
-                                    <DataGridTextColumn Header="Affected Resources" Binding="{Binding Resources}" Width="*"/>
-                                </DataGrid.Columns>
-                            </DataGrid>
+                            <TextBlock Text="One-Click System Immunization" FontSize="16" FontWeight="SemiBold"/>
+                            <TextBlock Text="{Binding ImmunizationStatus.Summary}" FontSize="12.5" Foreground="{StaticResource TextSecondary}" TextWrapping="Wrap" Margin="0,6,0,14"/>
+                            <StackPanel Orientation="Horizontal">
+                                <Button Content="Immunize System Hosts File" Style="{StaticResource PrimaryButton}" Command="{Binding ApplyHostsImmunizationCommand}" Margin="0,0,10,0"/>
+                                <Button Content="Apply OS Privacy Hardening" Style="{StaticResource SecondaryButton}" Command="{Binding ApplyPrivacyHardeningCommand}" Margin="0,0,10,0"/>
+                                <Button Content="Restore Clean Hosts File" Style="{StaticResource SecondaryButton}" Command="{Binding RemoveHostsImmunizationCommand}"/>
+                            </StackPanel>
                         </StackPanel>
                     </Border>
                 </StackPanel>
             </ScrollViewer>
 
-            <!-- TAB 4: AVAST-STYLE WEB & WI-FI SHIELD -->
-            <ScrollViewer Visibility="{Binding SelectedTabIndex, Converter={StaticResource TabVisConverter}, ConverterParameter=4}" VerticalScrollBarVisibility="Auto">
+            <!-- TAB 6: SYSTEM TUNE-UP, JUNK CLEANER, STARTUP MANAGER & SECURE SHREDDER -->
+            <ScrollViewer Visibility="{Binding SelectedTabIndex, Converter={StaticResource TabVisConverter}, ConverterParameter=6}" VerticalScrollBarVisibility="Auto">
                 <StackPanel Margin="24,20,24,28">
-                    <TextBlock Text="Web, Phishing &amp; Wi-Fi Network Shield (Avast Utilities)" FontSize="22" FontWeight="Bold"/>
-                    <TextBlock Text="Blocks malicious/phishing domains system-wide using encrypted threat-blocking DNS and audits your home router and LAN devices." FontSize="12.5" Foreground="{StaticResource TextSecondary}" Margin="0,3,0,16"/>
+                    <TextBlock Text="System Tune-Up, Startup Optimizer &amp; Secure File Shredder" FontSize="22" FontWeight="Bold"/>
+                    <TextBlock Text="Reclaim wasted disk space, trim slow Windows startup bloat reversibly, check drive health, and cryptographically shred sensitive files." FontSize="12.5" Foreground="{StaticResource TextSecondary}" Margin="0,3,0,16"/>
 
-                    <!-- DNS Web Shield Section -->
-                    <Border Style="{StaticResource CardBorder}" Margin="0,0,0,16">
+                    <!-- Disk Space Health -->
+                    <Border Style="{StaticResource CardBorder}" Margin="0,0,0,14">
                         <StackPanel>
-                            <DockPanel Margin="0,0,0,12">
-                                <TextBlock Text="Active DNS Web Shield" FontSize="15" FontWeight="SemiBold"/>
-                                <TextBlock DockPanel.Dock="Right" Text="{Binding DnsStatus.CurrentDnsDisplay, StringFormat=Active DNS: {0}}" FontFamily="Consolas" Foreground="{StaticResource AccentCyan}"/>
-                            </DockPanel>
-                            <TextBlock Text="{Binding DnsStatus.DiagnosticMessage}" FontSize="12" Foreground="{StaticResource TextSecondary}" Margin="0,0,0,12"/>
+                            <TextBlock Text="Disk Storage Overview" FontSize="15" FontWeight="SemiBold" Margin="0,0,0,10"/>
+                            <ItemsControl ItemsSource="{Binding DriveHealthItems}">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <StackPanel Margin="0,0,0,10">
+                                            <DockPanel Margin="0,0,0,4">
+                                                <TextBlock DockPanel.Dock="Right" Text="{Binding FreeDisplay}" FontSize="12" Foreground="{StaticResource TextSecondary}"/>
+                                                <TextBlock Text="{Binding DriveName}" FontWeight="SemiBold" FontSize="13"/>
+                                            </DockPanel>
+                                            <ProgressBar Value="{Binding UsedPercent}" Maximum="100" Height="8" Background="#1E293B" Foreground="{StaticResource AccentCyan}" BorderThickness="0"/>
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </StackPanel>
+                    </Border>
 
+                    <!-- 1-Click Junk & Browser Cache Cleaner -->
+                    <Border Style="{StaticResource CardBorder}" Margin="0,0,0,14">
+                        <StackPanel>
+                            <DockPanel Margin="0,0,0,10">
+                                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                                    <Button Content="Analyze Junk &amp; Caches" Style="{StaticResource SecondaryButton}" Command="{Binding AnalyzeJunkCommand}" Margin="0,0,8,0"/>
+                                    <Button Content="1-Click Clean Selected" Style="{StaticResource PrimaryButton}" Command="{Binding CleanJunkCommand}"/>
+                                </StackPanel>
+                                <StackPanel>
+                                    <TextBlock Text="Junk &amp; Browser Cache Cleaner" FontSize="15" FontWeight="SemiBold"/>
+                                    <TextBlock Text="{Binding JunkSummary}" FontSize="12" Foreground="{StaticResource TextSecondary}" Margin="0,2,0,0"/>
+                                </StackPanel>
+                            </DockPanel>
+
+                            <DataGrid ItemsSource="{Binding JunkCategories}" Height="185">
+                                <DataGrid.Columns>
+                                    <DataGridTextColumn Header="Category" Binding="{Binding Name}" Width="200"/>
+                                    <DataGridTextColumn Header="Files" Binding="{Binding FileCount}" Width="80"/>
+                                    <DataGridTextColumn Header="Size" Binding="{Binding SizeDisplay}" Width="105"/>
+                                    <DataGridTextColumn Header="Description" Binding="{Binding Description}" Width="*"/>
+                                </DataGrid.Columns>
+                            </DataGrid>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Startup Speed Manager + 3-Pass File Shredder -->
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="1.35*"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <Border Grid.Column="0" Style="{StaticResource CardBorder}" Margin="0,0,10,0">
+                            <StackPanel>
+                                <DockPanel Margin="0,0,0,10">
+                                    <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                                        <Button Content="Refresh" Style="{StaticResource SecondaryButton}" Command="{Binding RefreshStartupCommand}" Margin="0,0,8,0"/>
+                                        <Button Content="Enable / Pause Selected" Style="{StaticResource PrimaryButton}" Command="{Binding ToggleStartupItemCommand}"/>
+                                    </StackPanel>
+                                    <TextBlock Text="Startup Speed Manager" FontSize="15" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                                </DockPanel>
+                                <DataGrid ItemsSource="{Binding StartupItems}" SelectedItem="{Binding SelectedStartupItem}" Height="200">
+                                    <DataGrid.Columns>
+                                        <DataGridTextColumn Header="Enabled" Binding="{Binding IsEnabled}" Width="70"/>
+                                        <DataGridTextColumn Header="Impact" Binding="{Binding Impact}" Width="75"/>
+                                        <DataGridTextColumn Header="App Name" Binding="{Binding Name}" Width="165"/>
+                                        <DataGridTextColumn Header="Command" Binding="{Binding Command}" Width="*"/>
+                                    </DataGrid.Columns>
+                                </DataGrid>
+                            </StackPanel>
+                        </Border>
+
+                        <Border Grid.Column="1" Style="{StaticResource CardBorder}" Margin="10,0,0,0">
+                            <StackPanel>
+                                <TextBlock Text="3-Pass Secure File Shredder" FontSize="15" FontWeight="SemiBold"/>
+                                <TextBlock Text="Cryptographically overwrites sensitive documents (random -> zero -> random) and renames before permanent deletion." FontSize="12" Foreground="{StaticResource TextSecondary}" TextWrapping="Wrap" Margin="0,5,0,14"/>
+                                <TextBox Text="{Binding ShredFilePath, UpdateSourceTrigger=PropertyChanged}" Margin="0,0,0,10" ToolTip="Full path to file to permanently shred"/>
+                                <StackPanel Orientation="Horizontal">
+                                    <Button Content="Browse File..." Style="{StaticResource SecondaryButton}" Command="{Binding BrowseShredFileCommand}" Margin="0,0,10,0"/>
+                                    <Button Content="Shred Permanently" Style="{StaticResource DangerButton}" Command="{Binding ShredFileCommand}"/>
+                                </StackPanel>
+                            </StackPanel>
+                        </Border>
+                    </Grid>
+                </StackPanel>
+            </ScrollViewer>
+
+            <!-- TAB 7: WEB DNS SHIELD, WI-FI INSPECTOR, ENCRYPTED VAULT, UPDATES & REPORTS -->
+            <ScrollViewer Visibility="{Binding SelectedTabIndex, Converter={StaticResource TabVisConverter}, ConverterParameter=7}" VerticalScrollBarVisibility="Auto">
+                <StackPanel Margin="24,20,24,28">
+                    <TextBlock Text="Web Shield, Wi-Fi Inspector, Password Vault &amp; Patch Center" FontSize="22" FontWeight="Bold"/>
+                    <TextBlock Text="Encrypted phishing-blocking DNS, local network audit, offline AES-256 Password Vault, Winget patching, and exportable incident reports." FontSize="12.5" Foreground="{StaticResource TextSecondary}" Margin="0,3,0,16"/>
+
+                    <!-- DNS Web Shield -->
+                    <Border Style="{StaticResource CardBorder}" Margin="0,0,0,14">
+                        <StackPanel>
+                            <DockPanel Margin="0,0,0,10">
+                                <TextBlock DockPanel.Dock="Right" Text="{Binding DnsStatus.CurrentDnsDisplay, StringFormat=Active DNS: {0}}" FontFamily="Consolas" Foreground="{StaticResource AccentCyan}"/>
+                                <TextBlock Text="Encrypted DNS Web &amp; Phishing Shield" FontSize="15" FontWeight="SemiBold"/>
+                            </DockPanel>
                             <ItemsControl ItemsSource="{Binding DnsProviders}">
                                 <ItemsControl.ItemsPanel>
-                                    <ItemsPanelTemplate>
-                                        <UniformGrid Columns="2"/>
-                                    </ItemsPanelTemplate>
+                                    <ItemsPanelTemplate><UniformGrid Columns="2"/></ItemsPanelTemplate>
                                 </ItemsControl.ItemsPanel>
                                 <ItemsControl.ItemTemplate>
                                     <DataTemplate>
-                                        <Border Background="#0D1526" BorderBrush="#24344D" BorderThickness="1" CornerRadius="10" Padding="14" Margin="0,0,10,10">
+                                        <Border Background="#0D1526" BorderBrush="#24344D" BorderThickness="1" CornerRadius="8" Padding="12" Margin="0,0,8,8">
                                             <DockPanel>
                                                 <Button DockPanel.Dock="Right" Content="Activate" Style="{StaticResource PrimaryButton}" VerticalAlignment="Center"
                                                         Command="{Binding DataContext.ApplyDnsProviderCommand, RelativeSource={RelativeSource AncestorType=Window}}"
                                                         CommandParameter="{Binding Id}"/>
-                                                <StackPanel Margin="0,0,12,0">
-                                                    <TextBlock Text="{Binding Name}" FontWeight="SemiBold" FontSize="13.5"/>
-                                                    <TextBlock Text="{Binding Description}" FontSize="11.5" Foreground="{StaticResource TextSecondary}" TextWrapping="Wrap" Margin="0,4,0,4"/>
-                                                    <TextBlock Text="{Binding PrimaryIPv4, StringFormat=Primary: {0}}" FontFamily="Consolas" FontSize="11" Foreground="{StaticResource AccentCyan}"/>
+                                                <StackPanel Margin="0,0,10,0">
+                                                    <TextBlock Text="{Binding Name}" FontWeight="SemiBold" FontSize="13"/>
+                                                    <TextBlock Text="{Binding Description}" FontSize="11" Foreground="{StaticResource TextSecondary}" TextWrapping="Wrap" Margin="0,3,0,2"/>
                                                 </StackPanel>
                                             </DockPanel>
                                         </Border>
@@ -519,124 +711,142 @@
                         </StackPanel>
                     </Border>
 
-                    <!-- Wi-Fi / Home Network Inspector -->
-                    <Border Style="{StaticResource CardBorder}">
+                    <!-- Offline AES-256 Password Vault & Strong Password Generator -->
+                    <Border Style="{StaticResource CardBorder}" Margin="0,0,0,14">
                         <StackPanel>
-                            <DockPanel Margin="0,0,0,12">
-                                <Button DockPanel.Dock="Right" Content="Scan Wi-Fi &amp; Gateway Now" Style="{StaticResource PrimaryButton}" Command="{Binding InspectNetworkCommand}"/>
+                            <DockPanel Margin="0,0,0,10">
+                                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                                    <TextBox Text="{Binding VaultMasterPassword, UpdateSourceTrigger=PropertyChanged}" Width="180" Margin="0,0,8,0" ToolTip="Master password (min 8 chars) to create or unlock vault"/>
+                                    <Button Content="Unlock / Create Vault" Style="{StaticResource PrimaryButton}" Command="{Binding UnlockVaultCommand}" Margin="0,0,8,0"/>
+                                    <Button Content="Lock" Style="{StaticResource SecondaryButton}" Command="{Binding LockVaultCommand}"/>
+                                </StackPanel>
                                 <StackPanel>
-                                    <TextBlock Text="Wi-Fi &amp; Home Network Inspector" FontSize="15" FontWeight="SemiBold"/>
-                                    <TextBlock Text="{Binding NetworkAudit.Summary, FallbackValue=Click Scan to inspect connected LAN devices and check your router for risky exposed ports.}" FontSize="12" Foreground="{StaticResource TextSecondary}" Margin="0,3,0,0"/>
+                                    <TextBlock Text="Offline Encrypted Password Vault (AES-256-GCM)" FontSize="15" FontWeight="SemiBold"/>
+                                    <TextBlock Text="Zero-cloud local vault protected by PBKDF2-SHA256 (300,000 iterations)." FontSize="11.5" Foreground="{StaticResource TextSecondary}"/>
                                 </StackPanel>
                             </DockPanel>
 
+                            <Border Background="#0D1526" CornerRadius="8" Padding="12" Margin="0,0,0,10">
+                                <DockPanel>
+                                    <Button DockPanel.Dock="Right" Content="Generate Strong Password" Style="{StaticResource SecondaryButton}" Command="{Binding GeneratePasswordCommand}"/>
+                                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                        <TextBlock Text="Generated: " Foreground="{StaticResource TextSecondary}" VerticalAlignment="Center"/>
+                                        <TextBox Text="{Binding GeneratedPassword}" FontFamily="Consolas" Width="260" IsReadOnly="True" Margin="6,0,12,0"/>
+                                        <TextBlock Text="{Binding PasswordStrengthLabel}" Foreground="{StaticResource AccentEmerald}" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                                    </StackPanel>
+                                </DockPanel>
+                            </Border>
+
+                            <StackPanel Visibility="{Binding IsVaultUnlocked, Converter={StaticResource BoolVisConverter}}">
+                                <UniformGrid Columns="4" Margin="0,0,0,8">
+                                    <TextBox Text="{Binding NewSiteName, UpdateSourceTrigger=PropertyChanged}" ToolTip="Site or App Name" Margin="0,0,6,0"/>
+                                    <TextBox Text="{Binding NewUsername, UpdateSourceTrigger=PropertyChanged}" ToolTip="Username or Email" Margin="3,0,6,0"/>
+                                    <TextBox Text="{Binding NewPassword, UpdateSourceTrigger=PropertyChanged}" ToolTip="Password" Margin="3,0,6,0"/>
+                                    <Button Content="Save to Vault" Style="{StaticResource PrimaryButton}" Command="{Binding SaveCredentialCommand}"/>
+                                </UniformGrid>
+                                <DockPanel Margin="0,0,0,6">
+                                    <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                                        <Button Content="Copy Password" Style="{StaticResource SecondaryButton}" Command="{Binding CopyCredentialPasswordCommand}" Margin="0,0,8,0"/>
+                                        <Button Content="Delete Selected" Style="{StaticResource DangerButton}" Command="{Binding DeleteCredentialCommand}"/>
+                                    </StackPanel>
+                                    <TextBlock Text="Saved Vault Credentials" FontSize="13" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                                </DockPanel>
+                                <DataGrid ItemsSource="{Binding VaultCredentials}" SelectedItem="{Binding SelectedCredential}" Height="140">
+                                    <DataGrid.Columns>
+                                        <DataGridTextColumn Header="Site / App" Binding="{Binding SiteName}" Width="200"/>
+                                        <DataGridTextColumn Header="Username" Binding="{Binding Username}" Width="240"/>
+                                        <DataGridTextColumn Header="Updated (UTC)" Binding="{Binding UpdatedUtc, StringFormat=yyyy-MM-dd}" Width="*"/>
+                                    </DataGrid.Columns>
+                                </DataGrid>
+                            </StackPanel>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Wi-Fi / LAN Inspector -->
+                    <Border Style="{StaticResource CardBorder}" Margin="0,0,0,14">
+                        <StackPanel>
+                            <DockPanel Margin="0,0,0,10">
+                                <Button DockPanel.Dock="Right" Content="Scan Wi-Fi &amp; Router Ports" Style="{StaticResource PrimaryButton}" Command="{Binding InspectNetworkCommand}"/>
+                                <StackPanel>
+                                    <TextBlock Text="Wi-Fi &amp; Router Exposure Inspector" FontSize="15" FontWeight="SemiBold"/>
+                                    <TextBlock Text="{Binding NetworkAudit.Summary}" FontSize="12" Foreground="{StaticResource TextSecondary}"/>
+                                </StackPanel>
+                            </DockPanel>
                             <Grid>
                                 <Grid.ColumnDefinitions>
                                     <ColumnDefinition Width="*"/>
                                     <ColumnDefinition Width="*"/>
                                 </Grid.ColumnDefinitions>
-
-                                <StackPanel Grid.Column="0" Margin="0,0,10,0">
-                                    <TextBlock Text="Connected LAN Devices" FontSize="13" FontWeight="SemiBold" Margin="0,0,0,8"/>
-                                    <DataGrid ItemsSource="{Binding NetworkDevices}" Height="230">
-                                        <DataGrid.Columns>
-                                            <DataGridTextColumn Header="IP Address" Binding="{Binding IpAddress}" Width="115"/>
-                                            <DataGridTextColumn Header="MAC Address" Binding="{Binding MacAddress}" Width="135"/>
-                                            <DataGridTextColumn Header="Hostname" Binding="{Binding Hostname}" Width="*"/>
-                                        </DataGrid.Columns>
-                                    </DataGrid>
-                                </StackPanel>
-
-                                <StackPanel Grid.Column="1" Margin="10,0,0,0">
-                                    <TextBlock Text="Gateway / Router Port Exposure Audit" FontSize="13" FontWeight="SemiBold" Margin="0,0,0,8"/>
-                                    <DataGrid ItemsSource="{Binding GatewayPorts}" Height="230">
-                                        <DataGrid.Columns>
-                                            <DataGridTextColumn Header="Port" Binding="{Binding Port}" Width="60"/>
-                                            <DataGridTextColumn Header="Service" Binding="{Binding ServiceName}" Width="140"/>
-                                            <DataGridTextColumn Header="Open" Binding="{Binding IsOpen}" Width="60"/>
-                                            <DataGridTemplateColumn Header="Risk" Width="75">
-                                                <DataGridTemplateColumn.CellTemplate>
-                                                    <DataTemplate>
-                                                        <TextBlock Text="{Binding RiskLevel}" FontWeight="SemiBold" Foreground="{Binding RiskLevel, Converter={StaticResource RiskBrushConverter}}"/>
-                                                    </DataTemplate>
-                                                </DataGridTemplateColumn.CellTemplate>
-                                            </DataGridTemplateColumn>
-                                            <DataGridTextColumn Header="Advice" Binding="{Binding Recommendation}" Width="*"/>
-                                        </DataGrid.Columns>
-                                    </DataGrid>
-                                </StackPanel>
+                                <DataGrid Grid.Column="0" ItemsSource="{Binding NetworkDevices}" Height="165" Margin="0,0,8,0">
+                                    <DataGrid.Columns>
+                                        <DataGridTextColumn Header="LAN IP" Binding="{Binding IpAddress}" Width="115"/>
+                                        <DataGridTextColumn Header="MAC" Binding="{Binding MacAddress}" Width="135"/>
+                                        <DataGridTextColumn Header="Hostname" Binding="{Binding Hostname}" Width="*"/>
+                                    </DataGrid.Columns>
+                                </DataGrid>
+                                <DataGrid Grid.Column="1" ItemsSource="{Binding GatewayPorts}" Height="165" Margin="8,0,0,0">
+                                    <DataGrid.Columns>
+                                        <DataGridTextColumn Header="Port" Binding="{Binding Port}" Width="55"/>
+                                        <DataGridTextColumn Header="Service" Binding="{Binding ServiceName}" Width="135"/>
+                                        <DataGridTextColumn Header="Open" Binding="{Binding IsOpen}" Width="55"/>
+                                        <DataGridTextColumn Header="Advice" Binding="{Binding Recommendation}" Width="*"/>
+                                    </DataGrid.Columns>
+                                </DataGrid>
                             </Grid>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Winget Software Patch Updater & Incident Reports -->
+                    <Border Style="{StaticResource CardBorder}" Margin="0,0,0,14">
+                        <StackPanel>
+                            <DockPanel Margin="0,0,0,10">
+                                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                                    <Button Content="Check Updates" Style="{StaticResource SecondaryButton}" Command="{Binding CheckUpdatesCommand}" Margin="0,0,8,0"/>
+                                    <Button Content="Patch Selected" Style="{StaticResource SecondaryButton}" Command="{Binding UpgradeSelectedAppCommand}" Margin="0,0,8,0"/>
+                                    <Button Content="Patch All Outdated" Style="{StaticResource PrimaryButton}" Command="{Binding UpgradeAllAppsCommand}"/>
+                                </StackPanel>
+                                <TextBlock Text="Software Patch Updater (Winget)" FontSize="15" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                            </DockPanel>
+                            <DataGrid ItemsSource="{Binding OutdatedApps}" SelectedItem="{Binding SelectedOutdatedApp}" Height="170">
+                                <DataGrid.Columns>
+                                    <DataGridTextColumn Header="Application" Binding="{Binding Name}" Width="220"/>
+                                    <DataGridTextColumn Header="Package ID" Binding="{Binding Id}" Width="230"/>
+                                    <DataGridTextColumn Header="Installed" Binding="{Binding InstalledVersion}" Width="110"/>
+                                    <DataGridTextColumn Header="Available" Binding="{Binding AvailableVersion}" Width="110"/>
+                                    <DataGridTextColumn Header="Source" Binding="{Binding Source}" Width="*"/>
+                                </DataGrid.Columns>
+                            </DataGrid>
+                        </StackPanel>
+                    </Border>
+
+                    <Border Style="{StaticResource CardBorder}">
+                        <StackPanel>
+                            <DockPanel Margin="0,0,0,10">
+                                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                                    <Button Content="Export HTML Report" Style="{StaticResource PrimaryButton}" Command="{Binding ExportHtmlReportCommand}" Margin="0,0,8,0"/>
+                                    <Button Content="Export JSON Bundle" Style="{StaticResource SecondaryButton}" Command="{Binding ExportJsonReportCommand}"/>
+                                </StackPanel>
+                                <TextBlock Text="Endpoint Security Timeline &amp; Reports" FontSize="15" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                            </DockPanel>
+                            <DataGrid ItemsSource="{Binding Incidents}" Height="185">
+                                <DataGrid.Columns>
+                                    <DataGridTextColumn Header="UTC Time" Binding="{Binding TimestampUtc, StringFormat=yyyy-MM-dd HH:mm:ss}" Width="145"/>
+                                    <DataGridTextColumn Header="Module" Binding="{Binding Module}" Width="150"/>
+                                    <DataGridTemplateColumn Header="Severity" Width="80">
+                                        <DataGridTemplateColumn.CellTemplate>
+                                            <DataTemplate>
+                                                <TextBlock Text="{Binding Severity}" FontWeight="Bold" Foreground="{Binding Severity, Converter={StaticResource RiskBrushConverter}}"/>
+                                            </DataTemplate>
+                                        </DataGridTemplateColumn.CellTemplate>
+                                    </DataGridTemplateColumn>
+                                    <DataGridTextColumn Header="Event" Binding="{Binding Title}" Width="245"/>
+                                    <DataGridTextColumn Header="Details" Binding="{Binding Details}" Width="*"/>
+                                </DataGrid.Columns>
+                            </DataGrid>
                         </StackPanel>
                     </Border>
                 </StackPanel>
             </ScrollViewer>
-
-            <!-- TAB 5: SOFTWARE UPDATER & INCIDENT REPORTS -->
-            <Grid Visibility="{Binding SelectedTabIndex, Converter={StaticResource TabVisConverter}, ConverterParameter=5}" Margin="24,20">
-                <Grid.RowDefinitions>
-                    <RowDefinition Height="1.05*"/>
-                    <RowDefinition Height="*"/>
-                </Grid.RowDefinitions>
-
-                <!-- Winget Software Updater -->
-                <Border Grid.Row="0" Style="{StaticResource CardBorder}" Margin="0,0,0,14" Padding="16">
-                    <DockPanel>
-                        <DockPanel DockPanel.Dock="Top" Margin="0,0,0,10">
-                            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
-                                <Button Content="Check Updates" Style="{StaticResource SecondaryButton}" Command="{Binding CheckUpdatesCommand}" Margin="0,0,8,0"/>
-                                <Button Content="Patch Selected" Style="{StaticResource SecondaryButton}" Command="{Binding UpgradeSelectedAppCommand}" Margin="0,0,8,0"/>
-                                <Button Content="Patch All Outdated Apps" Style="{StaticResource PrimaryButton}" Command="{Binding UpgradeAllAppsCommand}"/>
-                            </StackPanel>
-                            <StackPanel>
-                                <TextBlock Text="Software Patch Updater (Winget)" FontSize="16" FontWeight="Bold"/>
-                                <TextBlock Text="Closes common consumer exploits by silently updating outdated browsers and third-party apps." FontSize="12" Foreground="{StaticResource TextSecondary}"/>
-                            </StackPanel>
-                        </DockPanel>
-
-                        <DataGrid ItemsSource="{Binding OutdatedApps}" SelectedItem="{Binding SelectedOutdatedApp}">
-                            <DataGrid.Columns>
-                                <DataGridTextColumn Header="Application" Binding="{Binding Name}" Width="220"/>
-                                <DataGridTextColumn Header="Package ID" Binding="{Binding Id}" Width="240"/>
-                                <DataGridTextColumn Header="Installed" Binding="{Binding InstalledVersion}" Width="120"/>
-                                <DataGridTextColumn Header="Available" Binding="{Binding AvailableVersion}" Width="120"/>
-                                <DataGridTextColumn Header="Source" Binding="{Binding Source}" Width="*"/>
-                            </DataGrid.Columns>
-                        </DataGrid>
-                    </DockPanel>
-                </Border>
-
-                <!-- Incident Log & Exportable Reports -->
-                <Border Grid.Row="1" Style="{StaticResource CardBorder}" Padding="16">
-                    <DockPanel>
-                        <DockPanel DockPanel.Dock="Top" Margin="0,0,0,10">
-                            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
-                                <Button Content="Export HTML Report" Style="{StaticResource PrimaryButton}" Command="{Binding ExportHtmlReportCommand}" Margin="0,0,8,0"/>
-                                <Button Content="Export JSON Bundle" Style="{StaticResource SecondaryButton}" Command="{Binding ExportJsonReportCommand}"/>
-                            </StackPanel>
-                            <StackPanel>
-                                <TextBlock Text="Endpoint Security &amp; Incident Timeline" FontSize="16" FontWeight="Bold"/>
-                                <TextBlock Text="Persistent local audit trail of scans, foothold remediations, canary alerts, and hardening changes." FontSize="12" Foreground="{StaticResource TextSecondary}"/>
-                            </StackPanel>
-                        </DockPanel>
-
-                        <DataGrid ItemsSource="{Binding Incidents}">
-                            <DataGrid.Columns>
-                                <DataGridTextColumn Header="UTC Time" Binding="{Binding TimestampUtc, StringFormat=yyyy-MM-dd HH:mm:ss}" Width="150"/>
-                                <DataGridTextColumn Header="Module" Binding="{Binding Module}" Width="150"/>
-                                <DataGridTemplateColumn Header="Severity" Width="85">
-                                    <DataGridTemplateColumn.CellTemplate>
-                                        <DataTemplate>
-                                            <TextBlock Text="{Binding Severity}" FontWeight="Bold" Foreground="{Binding Severity, Converter={StaticResource RiskBrushConverter}}"/>
-                                        </DataTemplate>
-                                    </DataGridTemplateColumn.CellTemplate>
-                                </DataGridTemplateColumn>
-                                <DataGridTextColumn Header="Event" Binding="{Binding Title}" Width="260"/>
-                                <DataGridTextColumn Header="Details" Binding="{Binding Details}" Width="*"/>
-                            </DataGrid.Columns>
-                        </DataGrid>
-                    </DockPanel>
-                </Border>
-            </Grid>
         </DockPanel>
     </Grid>
 </Window>

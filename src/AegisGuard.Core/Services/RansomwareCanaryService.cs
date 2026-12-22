@@ -8,7 +8,7 @@ using AegisGuard.Core.Models;
 namespace AegisGuard.Core.Services;
 
 /// <summary>
-/// Huntress-inspired Ransomware Canary engine.
+/// Real-time Ransomware Canary Trap engine.
 /// Deploys hidden decoy files with verified SHA-256 hashes and monitors them in real time
 /// via FileSystemWatcher. Any unauthorized modification, encryption, rename, or deletion
 /// immediately raises a Critical alert and captures suspect running processes.

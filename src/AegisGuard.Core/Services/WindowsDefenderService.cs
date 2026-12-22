@@ -5,9 +5,8 @@ using AegisGuard.Core.Models;
 namespace AegisGuard.Core.Services;
 
 /// <summary>
-/// Managed Microsoft Defender &amp; Windows Firewall orchestration service.
-/// Mirrors Huntress Managed AV capabilities: real-time health telemetry, signature updates,
-/// threat history, and one-click hardening (PUA blocking, Controlled Folder Access, Network Protection, Cloud MAPS).
+/// Secondary Windows OS Security &amp; Firewall policy synchronization service.
+/// Provides firewall profile enforcement, OS hardening toggles, and optional native scan telemetry.
 /// </summary>
 public sealed class WindowsDefenderService : IDefenderService
 {
@@ -264,14 +263,14 @@ public sealed class WindowsDefenderService : IDefenderService
 
         await _store.RecordAsync(new IncidentEvent
         {
-            Module = "Managed Defender",
+            Module = "OS Hardening",
             Severity = RiskLevel.Clean,
-            Title = "Applied Huntress-style Baseline Hardening",
+            Title = "Applied AegisGuard Baseline OS Hardening",
             Details = "Enabled PUA Blocking, Controlled Folder Access, Network Protection, Cloud MAPS, and all Windows Firewall profiles.",
             Resolved = true
         }, ct).ConfigureAwait(false);
 
-        return OperationResult.Ok("Applied full Huntress-grade Defender & Firewall baseline hardening!");
+        return OperationResult.Ok("Applied full AegisGuard OS & Firewall baseline hardening!");
     }
 
     public static DefenderStatus ParseStatusJson(string json)

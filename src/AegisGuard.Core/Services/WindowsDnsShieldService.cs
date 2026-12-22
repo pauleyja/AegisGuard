@@ -5,7 +5,7 @@ using AegisGuard.Core.Models;
 namespace AegisGuard.Core.Services;
 
 /// <summary>
-/// Avast-style Web &amp; Phishing Shield powered by privacy-preserving threat-blocking DNS
+/// Web &amp; Phishing Shield powered by privacy-preserving threat-blocking DNS
 /// (Cloudflare 1.1.1.2 / 1.1.1.3, Quad9 9.9.9.9) + Windows Defender Network Protection.
 /// </summary>
 public sealed class WindowsDnsShieldService : IDnsWebShieldService
